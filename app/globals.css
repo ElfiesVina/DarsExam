@@ -38,3 +38,97 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   .question-navigation{gap:7px}
   .question-navigation .primary-button,.question-navigation .secondary-button{min-width:0;padding:11px 9px;font-size:10px}
 }
+
+
+/* Theme settings and responsive bottom navigation */
+.bottom-nav{gap:0;width:100%;max-width:720px;margin:0 auto;left:50%;right:auto;transform:translateX(-50%);padding:0 8px}
+.nav-item{flex:1;min-width:0;width:auto;gap:5px}
+.nav-item span{display:grid;place-items:center;line-height:1}
+.nav-item svg{display:block}
+.settings-panel>h1{font-size:32px}
+.settings-group{padding:21px 0;border-bottom:1px solid var(--line)}
+.settings-group h2{font-size:15px;margin:0 0 5px}
+.settings-group p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}
+.theme-mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
+.theme-mode{min-width:0;padding:10px 7px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff);color:var(--ink);display:grid;justify-items:center;gap:6px}
+.theme-mode.selected,.accent-choice.selected{border-color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 13%,transparent)}
+.theme-mode strong{font-size:11px}
+.theme-mode small{font-size:9px;color:var(--muted);text-align:center}
+.theme-preview{width:100%;height:47px;padding:7px;border-radius:7px;background:#f0f3ef;display:flex;align-items:flex-end;gap:3px}
+.theme-preview i{height:22px;flex:1;border-radius:3px;background:#23694f}
+.theme-preview i:nth-child(2){height:30px;background:#dce9df}
+.theme-preview i:nth-child(3){height:15px;background:#b8cdbd}
+.theme-preview.dark{background:#202923}
+.theme-preview.dark i{background:#5d9276}
+.theme-preview.dark i:nth-child(2){background:#3b5144}
+.theme-preview.dark i:nth-child(3){background:#81988a}
+.theme-preview.device{background:linear-gradient(90deg,#f0f3ef 50%,#202923 50%)}
+.theme-preview.device i:nth-child(1){background:#23694f}
+.theme-preview.device i:nth-child(2){background:linear-gradient(90deg,#dce9df 50%,#3b5144 50%)}
+.theme-preview.device i:nth-child(3){background:linear-gradient(90deg,#b8cdbd 50%,#81988a 50%)}
+.theme-preview.light{background:#f0f3ef}
+.accent-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.accent-choice{min-width:65px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff);color:var(--ink);display:grid;justify-items:center;gap:6px}
+.accent-choice>span{width:24px;height:24px;border-radius:50%;border:2px solid #ffffffaa;box-shadow:0 0 0 1px #00000018}
+.accent-choice small{font-size:9px}
+.custom-color-row{display:flex;align-items:center;gap:9px;margin-top:14px}
+.custom-color-row input[type=color]{width:43px;height:40px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--surface,#fff);cursor:pointer}
+.hex-input{width:112px;min-width:0;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--surface,#fff);color:var(--ink);font:12px monospace;text-transform:uppercase}
+.custom-color-row .secondary-button{white-space:nowrap}
+.hex-error{display:block;color:#c45b50;font-size:10px;margin-top:8px}
+.reset-theme{margin-top:18px}
+.settings-footnote{font-size:10px;color:var(--muted);margin:14px 0 0}
+:root{--surface:#fff}
+html[data-theme="dark"]{--ink:#e8eee9;--muted:#a4b1a8;--paper:#111a15;--line:#2b3a30;--surface:#1b2820}
+html[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .content-panel,
+html[data-theme="dark"] .exam-panel,
+html[data-theme="dark"] .info-grid article,
+html[data-theme="dark"] .recent-item,
+html[data-theme="dark"] .history-item,
+html[data-theme="dark"] .question-card,
+html[data-theme="dark"] .answer-option,
+html[data-theme="dark"] .completion-modal,
+html[data-theme="dark"] .entry-card{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .bottom-nav{background:#17231bed;border-color:var(--line)}
+html[data-theme="dark"] .brand-lockup,
+html[data-theme="dark"] .profile-chip,
+html[data-theme="dark"] .answer-option,
+html[data-theme="dark"] .review-row,
+html[data-theme="dark"] .settings-panel{color:var(--ink)}
+html[data-theme="dark"] .brand-lockup>span:last-child>span{color:var(--green)}
+html[data-theme="dark"] .entry-screen{background:radial-gradient(circle at 80% 20%,#24382b,transparent 32%),var(--paper)}
+html[data-theme="dark"] .entry-form input,
+html[data-theme="dark"] .fill-answer input,
+html[data-theme="dark"] .hex-input,
+html[data-theme="dark"] .custom-color-row input[type=color],
+html[data-theme="dark"] .theme-mode,
+html[data-theme="dark"] .accent-choice{background:#17231b;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .answer-option.chosen{background:#24392c;border-color:var(--green)}
+html[data-theme="dark"] .option-letter{background:#2a3a30;color:#d2ded5}
+html[data-theme="dark"] .option-radio{border-color:#64766a}
+html[data-theme="dark"] .jump{background:#1b2820;border-color:var(--line);color:var(--muted)}
+html[data-theme="dark"] .jump.answered{background:#263d2d;color:#c6e0ce}
+html[data-theme="dark"] .empty-banner{background:#24352a}
+html[data-theme="dark"] .secondary-button,
+html[data-theme="dark"] .exit-exam{background:#1b2820;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .certificate{background:#fff;color:#1d2b25}
+html[data-theme="dark"] .certificate-frame{color:#1d2b25}
+html[data-theme="dark"] .certificate-frame .certificate-kicker,
+html[data-theme="dark"] .certificate-frame h2,
+html[data-theme="dark"] .certificate-frame h3{color:var(--green)}
+html[data-theme="dark"] .certificate-score{background:#f1f6f1}
+html[data-theme="dark"] .certificate-score span,
+html[data-theme="dark"] .certificate-details span,
+html[data-theme="dark"] .certificate-footer span{color:#78857d}
+html[data-theme="dark"] .certificate-score strong{color:var(--green)}
+html[data-theme="dark"] .certificate-details strong{color:#1d2b25}
+html[data-theme="dark"] .certificate-frame .certificate-body,
+html[data-theme="dark"] .certificate-frame .certificate-sub{color:#78857d}
+@media(max-width:560px){
+  .theme-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-item small{font-size:8px}
+  .bottom-nav{padding:0 4px}
+  .custom-color-row{flex-wrap:wrap}
+}
