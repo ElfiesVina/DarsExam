@@ -612,3 +612,93 @@ html[data-theme="dark"] .course-start-area{background:color-mix(in srgb,var(--gr
   .hex-advanced-controls{gap:8px}
   .hex-modal-actions{position:sticky;bottom:-17px;padding:13px 0 0;background:var(--surface)}
 }
+
+
+/* Course banner details and quiet, consistent navigation chips. */
+.course-card-link{
+  min-height:138px;
+  justify-content:flex-start;
+  padding:23px 26px;
+}
+.course-card-copy{
+  gap:8px;
+}
+.course-card-copy strong{
+  font-size:clamp(26px,4vw,33px);
+}
+.course-card-copy .course-card-level{
+  display:block;
+  color:#e5eee8;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.15px;
+  line-height:1.6;
+}
+.course-card-level span{
+  display:inline-block;
+  padding:0 4px;
+  color:#ffffff9c;
+}
+.course-card-meta{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  width:max-content;
+  margin-top:2px;
+  padding:5px 9px;
+  border:1px solid #ffffff35;
+  border-radius:20px;
+  background:#ffffff12;
+  color:#f2f7f3;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.25px;
+}
+.course-card-meta i{
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#ffffffb5;
+}
+.section-title .text-button,
+.course-detail-panel>.back-button,
+.result-detail>.back-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:34px;
+  padding:8px 13px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface-raised);
+  color:var(--green);
+  font-size:10px;
+  font-weight:700;
+  line-height:1.2;
+  white-space:nowrap;
+  transition:background-color .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s;
+}
+.section-title .text-button:hover,
+.course-detail-panel>.back-button:hover,
+.result-detail>.back-button:hover{
+  border-color:var(--green);
+  background:var(--pale);
+  color:var(--green-dark);
+  transform:translateY(-1px);
+  box-shadow:0 5px 14px color-mix(in srgb,var(--green) 10%,transparent);
+}
+.section-title .text-button:focus-visible,
+.course-detail-panel>.back-button:focus-visible,
+.result-detail>.back-button:focus-visible{
+  outline:2px solid var(--green);
+  outline-offset:3px;
+}
+@media(max-width:560px){
+  .course-card-link{min-height:130px;padding:19px}
+  .course-card-copy .course-card-level{font-size:11px}
+  .course-card-meta{font-size:8px;padding:5px 8px}
+  .section-title .text-button,
+  .course-detail-panel>.back-button,
+  .result-detail>.back-button{min-height:32px;padding:7px 10px;font-size:9px}
+}
