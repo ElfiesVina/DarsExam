@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { questions, type Question } from "@/lib/questions";
+import { questions, type Question } from "../lib/questions";
 
 type Participant = { name: string; className: string; qism: string };
 type Answer = { questionId: string; selected: string; correct: boolean };
