@@ -11,7 +11,7 @@ type ThemeMode = "system" | "device" | "light" | "dark";
 type AccentName = "green" | "blue" | "purple" | "rose" | "amber" | "custom";
 type ThemeSettings = { mode: ThemeMode; accent: AccentName; customHex: string };
 const THEME_KEY = "latihansoal-theme";
-const ACCENTS: Record<AccentName, { label: string; color: string; dark: string; pale: string }> = {
+const ACCENTS: Record<Exclude<AccentName, "custom">, { label: string; color: string; dark: string; pale: string }> = {
   green: { label: "Hijau", color: "#23694f", dark: "#174d3a", pale: "#edf4ee" },
   blue: { label: "Biru", color: "#2864b4", dark: "#19477f", pale: "#edf3fc" },
   purple: { label: "Ungu", color: "#7650a8", dark: "#503477", pale: "#f2eef8" },
@@ -202,7 +202,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="settings-group"><div><h2>Warna aksen</h2><p>Pilih warna utama untuk tombol, ikon, dan penanda aktif.</p></div>
-            <div className="accent-list">{(Object.entries(ACCENTS) as [AccentName, typeof ACCENTS[AccentName]][]).map(([key,item])=><button key={key} className={themeSettings.accent===key?"accent-choice selected":"accent-choice"} onClick={()=>setThemeSettings((old)=>({...old,accent:key}))}><span style={{background:item.color}}/><small>{item.label}</small></button>)}</div>
+            <div className="accent-list">{(Object.entries(ACCENTS) as [Exclude<AccentName, "custom">, typeof ACCENTS[Exclude<AccentName, "custom">]][]).map(([key,item])=><button key={key} className={themeSettings.accent===key?"accent-choice selected":"accent-choice"} onClick={()=>setThemeSettings((old)=>({...old,accent:key}))}><span style={{background:item.color}}/><small>{item.label}</small></button>)}</div>
           </div>
           <div className="settings-group"><div><h2>Warna HEX khusus</h2><p>Masukkan kode warna sendiri atau gunakan pemilih warna.</p></div>
             <div className="custom-color-row"><input aria-label="Pilih warna khusus" type="color" value={/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex)?themeSettings.customHex:"#23694f"} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:e.target.value}))}/><input aria-label="Kode HEX" className="hex-input" value={themeSettings.customHex} maxLength={7} onChange={(e)=>setThemeSettings((old)=>({...old,mode:"custom",customHex:e.target.value}))} placeholder="#23694F"/><button className="secondary-button" onClick={()=>setThemeSettings((old)=>({...old,accent:"custom",customHex:/^#[0-9a-fA-F]{6}$/.test(old.customHex)?old.customHex:"#23694f"}))}>Terapkan</button></div>
