@@ -6,7 +6,29 @@ import { questions, type Question } from "../lib/questions";
 type Participant = { name: string; className: string; qism: string };
 type Answer = { questionId: string; selected: string; correct: boolean };
 type Attempt = { id: string; course: string; date: string; score: number; correct: number; answers: Answer[]; participant: Participant };
-type Tab = "home" | "exam" | "results" | "print";
+type Tab = "home" | "exam" | "results" | "print" | "settings";
+type ThemeMode = "system" | "device" | "light" | "dark" | "custom";
+type AccentName = "green" | "blue" | "purple" | "rose" | "amber";
+type ThemeSettings = { mode: ThemeMode; accent: AccentName; customHex: string };
+const THEME_KEY = "latihansoal-theme";
+const ACCENTS: Record<AccentName, { label: string; color: string; dark: string; pale: string }> = {
+  green: { label: "Hijau", color: "#23694f", dark: "#174d3a", pale: "#edf4ee" },
+  blue: { label: "Biru", color: "#2864b4", dark: "#19477f", pale: "#edf3fc" },
+  purple: { label: "Ungu", color: "#7650a8", dark: "#503477", pale: "#f2eef8" },
+  rose: { label: "Rose", color: "#b84f70", dark: "#87364f", pale: "#faeff3" },
+  amber: { label: "Amber", color: "#a87524", dark: "#765018", pale: "#faf4e8" },
+};
+function NavIcon({ name }: { name: "home" | "exam" | "results" | "print" | "settings" }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" {...common}>
+    {name === "home" && <><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></>}
+    {name === "exam" && <><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></>}
+    {name === "results" && <><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-6"/></>}
+    {name === "print" && <><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 13h6M10 17h6"/></>}
+    {name === "settings" && <><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6l1.4-1.1-1.4-2.4-1.7.7a8 8 0 0 0-5.7-1.7L11.7 2h-2.8l-.3 2.5a8 8 0 0 0-1.7 1l-1.7-.7-1.4 2.4L5.2 8a8 8 0 0 0 0 6l-1.4 1.1 1.4 2.4 1.7-.7a8 8 0 0 0 1.7 1l.3 2.5h2.8l.3-2.5a8 8 0 0 0 1.7-1l1.7.7 1.4-2.4z" transform="translate(1 1) scale(.92)"/></>}
+  </svg>;
+}
+
 
 const PROFILE_KEY = "latihansoal-participant";
 const RESULTS_KEY = "latihansoal-results";
@@ -29,15 +51,36 @@ export default function HomePage() {
   const [activeQuestion, setActiveQuestion] = useState(0);
   const [selectedAttempt, setSelectedAttempt] = useState<Attempt | null>(null);
   const [showFinish, setShowFinish] = useState(false);
+  const [themeSettings, setThemeSettings] = useState<ThemeSettings>({ mode: "system", accent: "green", customHex: "#23694f" });
 
   useEffect(() => {
     try {
       const profile = localStorage.getItem(PROFILE_KEY);
       const history = localStorage.getItem(RESULTS_KEY);
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme) setThemeSettings({ ...{ mode: "system", accent: "green", customHex: "#23694f" }, ...JSON.parse(savedTheme) });
       if (profile) { setParticipant(JSON.parse(profile)); setRegistered(true); }
       if (history) setAttempts(JSON.parse(history));
     } catch { /* corrupted local data is ignored safely */ }
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem(THEME_KEY, JSON.stringify(themeSettings));
+    const root = document.documentElement;
+    const accent = ACCENTS[themeSettings.accent] ?? ACCENTS.green;
+    const custom = /^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) ? themeSettings.customHex : "#23694f";
+    root.style.setProperty("--green", themeSettings.mode === "custom" ? custom : accent.color);
+    root.style.setProperty("--green-dark", themeSettings.mode === "custom" ? `color-mix(in srgb, ${custom} 76%, #000)` : accent.dark);
+    root.style.setProperty("--pale", themeSettings.mode === "custom" ? `color-mix(in srgb, ${custom} 9%, white)` : accent.pale);
+    const applyDeviceTheme = () => {
+      const dark = themeSettings.mode === "dark" || (themeSettings.mode === "device" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.dataset.theme = dark ? "dark" : "light";
+    };
+    applyDeviceTheme();
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    media.addEventListener?.("change", applyDeviceTheme);
+    return () => media.removeEventListener?.("change", applyDeviceTheme);
+  }, [themeSettings]);
 
   const currentQuestion = questions[activeQuestion];
   const answeredCount = Object.values(answers).filter(Boolean).length;
@@ -150,6 +193,24 @@ export default function HomePage() {
       </header>
 
       <div className="page-content">
+        {tab === "settings" && <section className="content-panel settings-panel">
+          <p className="eyebrow">PREFERENSI APLIKASI</p><h1>Pengaturan</h1><p className="muted">Atur tampilan LatihanSoal sesuai kenyamananmu.</p>
+          <div className="settings-group"><div><h2>Tema tampilan</h2><p>Pilih mode warna aplikasi.</p></div>
+            <div className="theme-mode-grid">
+              {([{id:"system",label:"System",detail:"Hijau bawaan"},{id:"device",label:"Device",detail:"Ikuti perangkat"},{id:"light",label:"Light",detail:"Terang"},{id:"dark",label:"Dark",detail:"Gelap"}] as {id:ThemeMode;label:string;detail:string}[]).map((item)=><button key={item.id} className={themeSettings.mode===item.id?"theme-mode selected":"theme-mode"} onClick={()=>setThemeSettings((old)=>({...old,mode:item.id}))}><span className={`theme-preview ${item.id}`}><i/><i/><i/></span><strong>{item.label}</strong><small>{item.detail}</small></button>)}
+            </div>
+          </div>
+          <div className="settings-group"><div><h2>Warna aksen</h2><p>Pilih warna utama untuk tombol, ikon, dan penanda aktif.</p></div>
+            <div className="accent-list">{(Object.entries(ACCENTS) as [AccentName, typeof ACCENTS[AccentName]][]).map(([key,item])=><button key={key} className={themeSettings.accent===key && themeSettings.mode!=="custom"?"accent-choice selected":"accent-choice"} onClick={()=>setThemeSettings((old)=>({...old,accent:key,mode:old.mode==="custom"?"system":old.mode}))}><span style={{background:item.color}}/><small>{item.label}</small></button>)}</div>
+          </div>
+          <div className="settings-group"><div><h2>Warna HEX khusus</h2><p>Masukkan kode warna sendiri atau gunakan pemilih warna.</p></div>
+            <div className="custom-color-row"><input aria-label="Pilih warna khusus" type="color" value={/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex)?themeSettings.customHex:"#23694f"} onChange={(e)=>setThemeSettings((old)=>({...old,mode:"custom",customHex:e.target.value}))}/><input aria-label="Kode HEX" className="hex-input" value={themeSettings.customHex} maxLength={7} onChange={(e)=>setThemeSettings((old)=>({...old,mode:"custom",customHex:e.target.value}))} placeholder="#23694F"/><button className="secondary-button" onClick={()=>setThemeSettings((old)=>({...old,mode:"custom",customHex:/^#[0-9a-fA-F]{6}$/.test(old.customHex)?old.customHex:"#23694f"}))}>Terapkan</button></div>
+            {themeSettings.mode==="custom" && !/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) && <small className="hex-error">Gunakan format HEX 6 digit, misalnya #2563EB.</small>}
+          </div>
+          <button className="text-button reset-theme" onClick={()=>setThemeSettings({mode:"system",accent:"green",customHex:"#23694f"})}>Kembalikan tema bawaan</button>
+          <p className="settings-footnote">Pengaturan tema tersimpan otomatis di browser perangkat ini.</p>
+        </section>}
+
         {tab === "home" && <>
           <section className="welcome"><p className="eyebrow">RUANG BELAJAR DIGITAL</p><h1>Assalamu’alaikum,<br/><em>{participant.name.split(" ")[0]}.</em></h1><p className="muted">Siapkan diri, pahami materi, lalu uji pemahamanmu dengan tenang.</p></section>
           <section className="course-card">
@@ -205,7 +266,7 @@ export default function HomePage() {
       </div>
 
       <nav className="bottom-nav" aria-label="Navigasi utama">
-        {([{id:"home",icon:"⌂",label:"Home"},{id:"exam",icon:"▤",label:"Ujian"},{id:"results",icon:"◷",label:"Hasil"},{id:"print",icon:"▧",label:"Sertifikat"}] as {id:Tab;icon:string;label:string}[]).map((item)=><button key={item.id} className={tab===item.id?"nav-item active":"nav-item"} onClick={()=>{if(item.id==="exam") startExam(); else {setTab(item.id);if(item.id==="print")setSelectedAttempt(latestAttempt);}}}><span>{item.icon}</span><small>{item.label}</small></button>)}
+        {([{id:"home",label:"Home"},{id:"exam",label:"Ujian"},{id:"results",label:"Hasil"},{id:"print",label:"Sertifikat"},{id:"settings",label:"Pengaturan"}] as {id:Tab;label:string}[]).map((item)=><button key={item.id} className={tab===item.id?"nav-item active":"nav-item"} onClick={()=>{if(item.id==="exam") startExam(); else {setTab(item.id);if(item.id==="print")setSelectedAttempt(latestAttempt);}}}><span><NavIcon name={item.id}/></span><small>{item.label}</small></button>)}
       </nav>
 
       {showFinish && <div className="modal-backdrop"><div className="completion-modal"><span className="completion-icon">✓</span><p className="eyebrow">KONFIRMASI</p><h2>Kumpulkan ujian?</h2><p>{answeredCount} dari 50 soal sudah dijawab. Soal yang belum dijawab akan dihitung salah.</p><button className="primary-button full" onClick={submitExam}>Ya, kumpulkan ujian</button><button className="secondary-button full" onClick={()=>setShowFinish(false)}>Kembali mengerjakan</button></div></div>}
