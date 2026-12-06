@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import ThemeSync from "../components/theme-sync";
 
 export const metadata: Metadata = {
   title: "LatihanSoal — Portal Latihan & Ujian",
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id"><body>{children}</body></html>;
+  return <html lang="id"><body><ThemeSync />{children}</body></html>;
 }
