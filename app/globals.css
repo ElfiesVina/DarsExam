@@ -711,11 +711,11 @@ html[data-theme="dark"] .course-start-area{background:color-mix(in srgb,var(--gr
   background:
     radial-gradient(circle at 88% 8%,#ffffff20 0 2px,transparent 3px),
     radial-gradient(circle at 94% 75%,#ffffff13 0 52px,transparent 53px),
-    linear-gradient(118deg,#7650a8,#503477);
-  border-color:#ffffff35;
-  box-shadow:0 14px 32px #7650a833;
+    linear-gradient(118deg,var(--green),var(--green-dark));
+  border-color:color-mix(in srgb,var(--green) 55%,white);
+  box-shadow:0 14px 32px color-mix(in srgb,var(--green) 20%,transparent);
 }
-.adab-course-card:hover{box-shadow:0 20px 40px #7650a844}
+.adab-course-card:hover{box-shadow:0 20px 40px color-mix(in srgb,var(--green) 28%,transparent)}
 .adab-course-tag{
   display:inline-flex;align-items:center;width:max-content;margin-top:15px;
   padding:6px 10px;border:1px solid color-mix(in srgb,var(--green) 22%,var(--line));
@@ -796,15 +796,15 @@ html[data-theme="dark"] .course-start-area{background:color-mix(in srgb,var(--gr
 
 
 /* Qiraah course and final-exam interface */
-.qiraah-course-card{background:radial-gradient(circle at 88% 8%,#ffffff20 0 2px,transparent 3px),linear-gradient(118deg,#327b83,#20545d);border-color:#ffffff35;box-shadow:0 14px 32px #327b8333}
-.qiraah-course-card:hover{box-shadow:0 20px 40px #327b8344}
-.qiraah-hero{background:linear-gradient(135deg,color-mix(in srgb,#327b83 11%,var(--surface-raised)),var(--surface))}
-.qiraah-tag{display:inline-flex;margin-top:14px;padding:6px 10px;border:1px solid color-mix(in srgb,#327b83 30%,var(--line));border-radius:20px;color:#327b83;background:color-mix(in srgb,#327b83 8%,var(--surface));font-size:9px;font-weight:800;letter-spacing:.6px}
+.qiraah-course-card{background:radial-gradient(circle at 88% 8%,#ffffff20 0 2px,transparent 3px),linear-gradient(118deg,var(--green),var(--green-dark));border-color:color-mix(in srgb,var(--green) 55%,white);box-shadow:0 14px 32px color-mix(in srgb,var(--green) 20%,transparent)}
+.qiraah-course-card:hover{box-shadow:0 20px 40px color-mix(in srgb,var(--green) 28%,transparent)}
+.qiraah-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--green) 11%,var(--surface-raised)),var(--surface))}
+.qiraah-tag{display:inline-flex;margin-top:14px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--green) 30%,var(--line));border-radius:20px;color:var(--green);background:color-mix(in srgb,var(--green) 8%,var(--surface));font-size:9px;font-weight:800;letter-spacing:.6px}
 .qiraah-model-list{display:grid;gap:10px;margin-top:14px}
 .qiraah-model{display:grid;grid-template-columns:35px minmax(0,1fr);gap:12px;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-raised)}
-.qiraah-model>span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,#327b83 11%,var(--surface));color:#327b83;font-size:10px;font-weight:800}
+.qiraah-model>span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--green) 11%,var(--surface));color:var(--green);font-size:10px;font-weight:800}
 .qiraah-model h3{margin:0 0 3px;font:700 19px/1.5 Amiri,serif;color:var(--ink)}
-.qiraah-model strong{font:600 14px Amiri,serif;color:#327b83}
+.qiraah-model strong{font:600 14px Amiri,serif;color:var(--green)}
 .qiraah-model p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.7}
 .qiraah-word-bank{display:flex;flex-wrap:wrap;gap:7px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-raised)}
 .qiraah-word-bank span{padding:6px 10px;border-radius:8px;background:var(--surface-soft);font:700 16px Amiri,serif;color:var(--ink)}
@@ -816,3 +816,28 @@ html[data-theme="dark"] .course-start-area{background:color-mix(in srgb,var(--gr
 .qiraah-subhead{margin:12px 0 0;font:700 20px Amiri,serif;color:var(--green-dark)}
 .adab-reference-box ol{margin:8px 0 0;padding-inline-start:20px;color:var(--muted);font-size:11px;line-height:1.8}
 @media(max-width:560px){.qiraah-match-grid{grid-template-columns:1fr}.course-card-grid{grid-template-columns:1fr}}
+
+
+/* Shared theme surfaces for Adab and Qiraah detail/exam routes. */
+.adab-section-tabs button{background:var(--surface-raised);color:var(--muted)}
+.adab-answer-card,
+.adab-essay-card,
+.adab-reference-box{background:var(--surface-raised);border-color:var(--line)}
+.adab-answer-card textarea,
+.adab-essay-card textarea,
+.adab-essay-card select{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.adab-poem-option{background:var(--surface-raised);border-color:var(--line);color:var(--ink)}
+.adab-poem-option.chosen{background:var(--pale);border-color:var(--green)}
+.adab-instruction{background:var(--pale)}
+.qiraah-word-bank{background:var(--surface-raised)}
+html[data-theme="dark"] .adab-section-tabs button,
+html[data-theme="dark"] .adab-answer-card,
+html[data-theme="dark"] .adab-essay-card,
+html[data-theme="dark"] .adab-reference-box,
+html[data-theme="dark"] .adab-poem-option{background:var(--surface-raised);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .adab-answer-card textarea,
+html[data-theme="dark"] .adab-essay-card textarea,
+html[data-theme="dark"] .adab-essay-card select{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .adab-section-tabs button.active,
+html[data-theme="dark"] .adab-poem-option.chosen{background:color-mix(in srgb,var(--green) 18%,var(--surface));border-color:var(--green);color:var(--green)}
+html[data-theme="dark"] .adab-instruction{background:color-mix(in srgb,var(--green) 13%,var(--surface))}
