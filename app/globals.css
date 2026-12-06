@@ -793,3 +793,26 @@ html[data-theme="dark"] .course-start-area{background:color-mix(in srgb,var(--gr
 .adab-submitted-summary{display:grid;gap:8px;padding:17px;border:1px solid var(--line);border-radius:12px;margin:22px 0;text-align:left;font-size:11px}
 .adab-submitted-summary span{color:var(--muted)}
 @media(max-width:560px){.adab-vocab-grid{grid-template-columns:1fr}.adab-section-tabs{gap:5px}.adab-section-tabs button{padding:9px 2px}.adab-section-tabs button span{font-size:15px}.adab-answer-card{padding:11px}}
+
+
+/* Qiraah course and final-exam interface */
+.qiraah-course-card{background:radial-gradient(circle at 88% 8%,#ffffff20 0 2px,transparent 3px),linear-gradient(118deg,#327b83,#20545d);border-color:#ffffff35;box-shadow:0 14px 32px #327b8333}
+.qiraah-course-card:hover{box-shadow:0 20px 40px #327b8344}
+.qiraah-hero{background:linear-gradient(135deg,color-mix(in srgb,#327b83 11%,var(--surface-raised)),var(--surface))}
+.qiraah-tag{display:inline-flex;margin-top:14px;padding:6px 10px;border:1px solid color-mix(in srgb,#327b83 30%,var(--line));border-radius:20px;color:#327b83;background:color-mix(in srgb,#327b83 8%,var(--surface));font-size:9px;font-weight:800;letter-spacing:.6px}
+.qiraah-model-list{display:grid;gap:10px;margin-top:14px}
+.qiraah-model{display:grid;grid-template-columns:35px minmax(0,1fr);gap:12px;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-raised)}
+.qiraah-model>span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,#327b83 11%,var(--surface));color:#327b83;font-size:10px;font-weight:800}
+.qiraah-model h3{margin:0 0 3px;font:700 19px/1.5 Amiri,serif;color:var(--ink)}
+.qiraah-model strong{font:600 14px Amiri,serif;color:#327b83}
+.qiraah-model p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.7}
+.qiraah-word-bank{display:flex;flex-wrap:wrap;gap:7px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-raised)}
+.qiraah-word-bank span{padding:6px 10px;border-radius:8px;background:var(--surface-soft);font:700 16px Amiri,serif;color:var(--ink)}
+.adab-essay-card select{width:100%;min-height:42px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface-raised);color:var(--ink);font:16px Amiri,serif;outline:none}
+.adab-essay-card select:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 9%,transparent)}
+.qiraah-match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qiraah-match-grid .adab-essay-card{align-content:start}
+.qiraah-match-grid .adab-essay-card>strong{font:700 20px Amiri,serif;text-align:right}
+.qiraah-subhead{margin:12px 0 0;font:700 20px Amiri,serif;color:var(--green-dark)}
+.adab-reference-box ol{margin:8px 0 0;padding-inline-start:20px;color:var(--muted);font-size:11px;line-height:1.8}
+@media(max-width:560px){.qiraah-match-grid{grid-template-columns:1fr}.course-card-grid{grid-template-columns:1fr}}
