@@ -6,6 +6,7 @@ import { questions, type Question } from "../lib/questions";
 type Participant = { name: string; className: string; qism: string };
 type Answer = { questionId: string; selected: string; correct: boolean };
 type Attempt = { id: string; course: string; date: string; score: number; correct: number; answers: Answer[]; participant: Participant };
+type CourseAttempt = { id?: string; participant?: Participant | null; submittedAt?: string; status?: string; answers?: unknown; data?: unknown };
 type Tab = "home" | "course" | "exam" | "results" | "print" | "settings";
 type ThemeMode = "system" | "device" | "light" | "dark";
 type AccentName = "green" | "blue" | "purple" | "rose" | "amber" | "custom";
@@ -79,6 +80,8 @@ export default function HomePage() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [activeQuestion, setActiveQuestion] = useState(0);
   const [selectedAttempt, setSelectedAttempt] = useState<Attempt | null>(null);
+  const [courseAttempts, setCourseAttempts] = useState<{ course: string; record: CourseAttempt; key: string }[]>([]);
+  const [selectedCourseAttempt, setSelectedCourseAttempt] = useState<{ course: string; record: CourseAttempt; key: string } | null>(null);
   const [showFinish, setShowFinish] = useState(false);
   const [themeSettings, setThemeSettings] = useState<ThemeSettings>({ mode: "system", accent: "green", customHex: "#23694f", contrast: 50 });
   const [themeReady, setThemeReady] = useState(false);
@@ -93,6 +96,13 @@ export default function HomePage() {
       if (savedTheme) setThemeSettings({ ...{ mode: "system", accent: "green", customHex: "#23694f", contrast: 50 }, ...JSON.parse(savedTheme) });
       if (profile) { setParticipant(JSON.parse(profile)); setRegistered(true); }
       if (history) setAttempts(JSON.parse(history));
+      const adabHistory = JSON.parse(localStorage.getItem("latihansoal-adab-attempts") || "[]");
+      const qiraahHistory = JSON.parse(localStorage.getItem("latihansoal-qiraah-attempts") || "[]");
+      const combined = [
+        ...(Array.isArray(adabHistory) ? adabHistory.map((record: CourseAttempt) => ({ course: "Adab", record, key: "adab" })) : []),
+        ...(Array.isArray(qiraahHistory) ? qiraahHistory.map((record: CourseAttempt) => ({ course: "Qirā’ah", record, key: "qiraah" })) : []),
+      ].sort((a, b) => new Date(b.record.submittedAt || 0).getTime() - new Date(a.record.submittedAt || 0).getTime());
+      setCourseAttempts(combined);
     } catch { /* corrupted local data is ignored safely */ }
     finally { setThemeReady(true); }
   }, []);
@@ -376,15 +386,25 @@ export default function HomePage() {
 
         {tab === "results" && <section className="content-panel">
           <p className="eyebrow">REKAP HASIL</p><h1>Riwayat ujian</h1><p className="muted">Nilai dan koreksi dari ujian yang telah kamu selesaikan.</p>
-          {selectedAttempt ? <div className="result-detail">
+          <>{selectedCourseAttempt ? <div className="result-detail">
+            <button className="back-button" onClick={() => setSelectedCourseAttempt(null)}>← Kembali ke riwayat</button>
+            <h2>Ujian {selectedCourseAttempt.course}</h2>
+            <p className="muted">{selectedCourseAttempt.record.submittedAt ? new Date(selectedCourseAttempt.record.submittedAt).toLocaleString("id-ID") : "Tanggal tidak tersedia"}</p>
+            <div className="adab-submitted-summary"><strong>{selectedCourseAttempt.record.participant?.name || "Peserta"}</strong><span>Status: {selectedCourseAttempt.record.status || "Jawaban tersimpan"}</span><span>Penilaian uraian dilakukan secara manual</span></div>
+            <h3>Jawaban yang dikumpulkan</h3>
+            <pre className="course-answer-review">{JSON.stringify(selectedCourseAttempt.record.answers ?? selectedCourseAttempt.record.data ?? {}, null, 2)}</pre>
+          </div> : selectedAttempt ? <div className="result-detail">
             <button className="back-button" onClick={() => setSelectedAttempt(null)}>← Kembali ke riwayat</button>
             <div className="score-circle"><strong>{selectedAttempt.score}</strong><span>/100</span></div><h2>{selectedAttempt.course}</h2><p className="muted">{selectedAttempt.date}</p>
             <div className="score-stats"><div><strong>{selectedAttempt.correct}</strong><span>Benar</span></div><div><strong>{50-selectedAttempt.correct}</strong><span>Salah / kosong</span></div><div><strong>50</strong><span>Total</span></div></div>
             <button className="primary-button full" onClick={() => printAttempt(selectedAttempt)}>Cetak sertifikat PDF <span>↗</span></button>
             <h3>Koreksi jawaban</h3>
             {selectedAttempt.answers.map((answer,index)=>{const question=questions.find((item)=>item.id===answer.questionId);return <div className="review-row" key={answer.questionId}><span className={answer.correct?"review-check good":"review-check bad"}>{answer.correct?"✓":"×"}</span><div><strong>السؤال {index+1} · Dars {question?.dars}</strong><p className="review-arabic" dir="rtl">{question?.prompt}</p><small>إجابتك: {answer.selected||"لم تجب"} · الإجابة الصحيحة: {question?.answer}</small><em>{question?.explanation}</em><small className="reference-note">المصدر: {question?.reference}</small></div></div>;})}
-          </div> : attempts.length ? <div className="history-list">{attempts.map((attempt)=><button className="history-item" key={attempt.id} onClick={()=>openAttempt(attempt)}><span className="history-icon">ق</span><span><strong>{attempt.course}</strong><small>{attempt.date} · {attempt.correct}/50 benar</small></span><b>{attempt.score}<small>/100</small></b></button>)}</div> : <div className="empty-banner"><span>▤</span><div><strong>Belum ada hasil</strong><p>Riwayat nilai akan muncul setelah kamu menyelesaikan ujian.</p></div></div>}
-        </section>}
+          </div> : attempts.length || courseAttempts.length ? <div className="history-list">
+            {courseAttempts.map((item,index)=><button className="history-item" key={item.key+"-"+index} onClick={()=>{setSelectedAttempt(null);setSelectedCourseAttempt(item);}}><span className="history-icon">{item.key==="adab"?"أ":"ق"}</span><span><strong>{item.course}</strong><small>{item.record.submittedAt ? new Date(item.record.submittedAt).toLocaleString("id-ID") : "Tanggal tidak tersedia"} · {item.record.status || "Jawaban tersimpan"}</small></span><b>›</b></button>)}
+            {attempts.map((attempt)=><button className="history-item" key={attempt.id} onClick={()=>{setSelectedCourseAttempt(null);openAttempt(attempt);}}><span className="history-icon">ق</span><span><strong>{attempt.course}</strong><small>{attempt.date} · {attempt.correct}/50 benar</small></span><b>{attempt.score}<small>/100</small></b></button>)}
+          </div> : <div className="empty-banner"><span>▤</span><div><strong>Belum ada hasil</strong><p>Riwayat nilai akan muncul setelah kamu menyelesaikan ujian.</p></div></div>}
+        </> </section>}
 
         {tab === "print" && <section className="content-panel print-panel">
           <div className="certificate" id="certificate">
