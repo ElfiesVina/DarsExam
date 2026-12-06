@@ -52,6 +52,7 @@ export default function HomePage() {
   const [selectedAttempt, setSelectedAttempt] = useState<Attempt | null>(null);
   const [showFinish, setShowFinish] = useState(false);
   const [themeSettings, setThemeSettings] = useState<ThemeSettings>({ mode: "system", accent: "green", customHex: "#23694f" });
+  const [themeReady, setThemeReady] = useState(false);
 
   useEffect(() => {
     try {
@@ -62,54 +63,69 @@ export default function HomePage() {
       if (profile) { setParticipant(JSON.parse(profile)); setRegistered(true); }
       if (history) setAttempts(JSON.parse(history));
     } catch { /* corrupted local data is ignored safely */ }
+    finally { setThemeReady(true); }
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(THEME_KEY, JSON.stringify(themeSettings));
+    if (!themeReady) return;
+
     const root = document.documentElement;
-    const accent = ACCENTS[themeSettings.accent as Exclude<AccentName, "custom">] ?? ACCENTS.green;
-    const custom = /^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) ? themeSettings.customHex : "#23694f";
-    let activeColor = themeSettings.accent === "custom" ? custom : accent.color;
+    const deviceScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
-    // Device mengambil warna aksen sistem operasi melalui CSS system color AccentColor.
+    const applyTheme = () => {
+      localStorage.setItem(THEME_KEY, JSON.stringify(themeSettings));
+      const accent = ACCENTS[themeSettings.accent as Exclude<AccentName, "custom">] ?? ACCENTS.green;
+      const custom = /^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) ? themeSettings.customHex : "#23694f";
+      let activeColor = themeSettings.accent === "custom" ? custom : accent.color;
+
+      // Ambil aksen perangkat hanya jika browser benar-benar mendukung system color AccentColor.
+      if (themeSettings.mode === "device" && window.CSS?.supports?.("color", "AccentColor")) {
+        const probe = document.createElement("span");
+        probe.style.color = "AccentColor";
+        probe.style.position = "absolute";
+        probe.style.visibility = "hidden";
+        document.body.appendChild(probe);
+        const deviceColor = window.getComputedStyle(probe).color;
+        probe.remove();
+        if (deviceColor) activeColor = deviceColor;
+      }
+
+      root.style.setProperty("--green", activeColor);
+      root.style.setProperty("--green-dark", `color-mix(in srgb, ${activeColor} 76%, #000)`);
+      root.style.setProperty("--pale", `color-mix(in srgb, ${activeColor} 9%, white)`);
+
+      // Device mengikuti aksen sekaligus skema terang/gelap milik perangkat.
+      const isDark = themeSettings.mode === "dark" ||
+        (themeSettings.mode === "device" && deviceScheme.matches);
+      const pageTint = isDark
+        ? `color-mix(in srgb, ${activeColor} 13%, #101116)`
+        : `color-mix(in srgb, ${activeColor} 7%, #ffffff)`;
+      const surface = isDark
+        ? `color-mix(in srgb, ${activeColor} 5%, #191a20)`
+        : `color-mix(in srgb, ${activeColor} 1.5%, #ffffff)`;
+      const surfaceRaised = isDark
+        ? `color-mix(in srgb, ${activeColor} 8%, #22232b)`
+        : `color-mix(in srgb, ${activeColor} 2.5%, #ffffff)`;
+      const surfaceSoft = isDark
+        ? `color-mix(in srgb, ${activeColor} 14%, #292a33)`
+        : `color-mix(in srgb, ${activeColor} 6%, #ffffff)`;
+      const borderColor = isDark
+        ? `color-mix(in srgb, ${activeColor} 13%, #3b3d46)`
+        : `color-mix(in srgb, ${activeColor} 12%, #e5e7eb)`;
+      root.style.setProperty("--paper", pageTint);
+      root.style.setProperty("--surface", surface);
+      root.style.setProperty("--surface-raised", surfaceRaised);
+      root.style.setProperty("--surface-soft", surfaceSoft);
+      root.style.setProperty("--line", borderColor);
+      root.dataset.theme = isDark ? "dark" : "light";
+    };
+
+    applyTheme();
     if (themeSettings.mode === "device") {
-      const probe = document.createElement("span");
-      probe.style.color = "AccentColor";
-      probe.style.position = "absolute";
-      probe.style.visibility = "hidden";
-      document.body.appendChild(probe);
-      const deviceColor = window.getComputedStyle(probe).color;
-      probe.remove();
-      if (deviceColor && deviceColor !== "AccentColor") activeColor = deviceColor;
+      deviceScheme.addEventListener("change", applyTheme);
+      return () => deviceScheme.removeEventListener("change", applyTheme);
     }
-
-    root.style.setProperty("--green", activeColor);
-    root.style.setProperty("--green-dark", `color-mix(in srgb, ${activeColor} 76%, #000)`);
-    root.style.setProperty("--pale", `color-mix(in srgb, ${activeColor} 9%, white)`);
-    // Seluruh permukaan UI memakai turunan warna aksen yang sama.
-    const isDark = themeSettings.mode === "dark";
-    const pageTint = isDark
-      ? `color-mix(in srgb, ${activeColor} 13%, #101116)`
-      : `color-mix(in srgb, ${activeColor} 7%, #ffffff)`;
-    const surface = isDark
-      ? `color-mix(in srgb, ${activeColor} 5%, #191a20)`
-      : `color-mix(in srgb, ${activeColor} 1.5%, #ffffff)`;
-    const surfaceRaised = isDark
-      ? `color-mix(in srgb, ${activeColor} 8%, #22232b)`
-      : `color-mix(in srgb, ${activeColor} 2.5%, #ffffff)`;
-    const surfaceSoft = isDark
-      ? `color-mix(in srgb, ${activeColor} 14%, #292a33)`
-      : `color-mix(in srgb, ${activeColor} 6%, #ffffff)`;
-    const borderColor = isDark
-      ? `color-mix(in srgb, ${activeColor} 13%, #3b3d46)`
-      : `color-mix(in srgb, ${activeColor} 12%, #e5e7eb)`;
-    root.style.setProperty("--paper", pageTint);
-    root.style.setProperty("--surface", surface);
-    root.style.setProperty("--surface-raised", surfaceRaised);
-    root.style.setProperty("--surface-soft", surfaceSoft);
-    root.style.setProperty("--line", borderColor);
-    root.dataset.theme = isDark ? "dark" : "light";
-  }, [themeSettings]);
+  }, [themeSettings, themeReady]);
 
   const currentQuestion = questions[activeQuestion];
   const answeredCount = Object.values(answers).filter(Boolean).length;
