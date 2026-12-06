@@ -62,10 +62,10 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .theme-preview.dark i{background:#5d9276}
 .theme-preview.dark i:nth-child(2){background:#3b5144}
 .theme-preview.dark i:nth-child(3){background:#81988a}
-.theme-preview.device{background:linear-gradient(90deg,#f0f3ef 50%,#202923 50%)}
+.theme-preview.device{background:#f0f3ef}
 .theme-preview.device i:nth-child(1){background:var(--green)}
-.theme-preview.device i:nth-child(2){background:linear-gradient(90deg,var(--pale) 50%,#3b5144 50%)}
-.theme-preview.device i:nth-child(3){background:linear-gradient(90deg,color-mix(in srgb,var(--green) 28%,white) 50%,#81988a 50%)}
+.theme-preview.device i:nth-child(2){background:var(--pale)}
+.theme-preview.device i:nth-child(3){background:color-mix(in srgb,var(--green) 28%,white)}
 .theme-preview.light{background:#f0f3ef}
 .accent-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
 .accent-choice{min-width:65px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff);color:var(--ink);display:grid;justify-items:center;gap:6px}
@@ -105,11 +105,11 @@ html[data-theme="dark"] .hex-input,
 html[data-theme="dark"] .custom-color-row input[type=color],
 html[data-theme="dark"] .theme-mode,
 html[data-theme="dark"] .accent-choice{background:#17231b;color:var(--ink);border-color:var(--line)}
-html[data-theme="dark"] .answer-option.chosen{background:#24392c;border-color:var(--green)}
+html[data-theme="dark"] .answer-option.chosen{background:color-mix(in srgb,var(--green) 20%,var(--surface));border-color:var(--green)}
 html[data-theme="dark"] .option-letter{background:#2a3a30;color:#d2ded5}
 html[data-theme="dark"] .option-radio{border-color:#64766a}
 html[data-theme="dark"] .jump{background:#1b2820;border-color:var(--line);color:var(--muted)}
-html[data-theme="dark"] .jump.answered{background:#263d2d;color:#c6e0ce}
+html[data-theme="dark"] .jump.answered{background:color-mix(in srgb,var(--green) 18%,var(--surface));border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--ink)}
 html[data-theme="dark"] .empty-banner{background:#24352a}
 html[data-theme="dark"] .secondary-button,
 html[data-theme="dark"] .exit-exam{background:#1b2820;color:var(--ink);border-color:var(--line)}
@@ -157,3 +157,7 @@ html[data-theme="dark"] .hex-swatch{border-color:#1b2820}
 html[data-theme="dark"] .answer-option:hover:not(.chosen){background:#263d2d;color:var(--ink)}
 html[data-theme="dark"] .question-type{background:color-mix(in srgb,var(--green) 18%,var(--surface));color:var(--green)}
 html[data-theme="dark"] .jump.active{background:var(--green);border-color:var(--green);color:#fff}
+
+a,a:visited{color:var(--green)}
+a:hover,a:active{color:var(--green-dark)}
+html[data-theme="dark"] .empty-banner{background:color-mix(in srgb,var(--green) 15%,var(--surface))}
