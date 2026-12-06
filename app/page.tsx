@@ -53,6 +53,7 @@ export default function HomePage() {
   const [showFinish, setShowFinish] = useState(false);
   const [themeSettings, setThemeSettings] = useState<ThemeSettings>({ mode: "system", accent: "green", customHex: "#23694f" });
   const [themeReady, setThemeReady] = useState(false);
+  const [showHexModal, setShowHexModal] = useState(false);
 
   useEffect(() => {
     try {
@@ -234,7 +235,20 @@ export default function HomePage() {
     <main className="app-shell">
       <header className="topbar">
         <button className="brand-lockup brand-button" onClick={() => setTab("home")}><span className="brand-symbol">ل</span><span>Latihan<span>Soal</span></span></button>
-        <div className="profile-chip"><span className="avatar">{participant.name.charAt(0).toUpperCase()}</span><span>{participant.name}</span></div>
+        <div className="topbar-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-label={themeSettings.mode === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap"}
+            title={themeSettings.mode === "dark" ? "Tema terang" : "Tema gelap"}
+            onClick={() => setThemeSettings((old) => ({ ...old, mode: old.mode === "dark" ? "light" : "dark" }))}
+          >
+            {themeSettings.mode === "dark"
+              ? <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+              : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg>}
+          </button>
+          <div className="profile-chip"><span className="avatar">{participant.name.charAt(0).toUpperCase()}</span><span>{participant.name}</span></div>
+        </div>
       </header>
 
       <div className="page-content">
@@ -248,10 +262,13 @@ export default function HomePage() {
           <div className="settings-group"><div><h2>Warna aksen</h2><p>Pilih warna utama untuk tombol, ikon, dan penanda aktif.</p></div>
             <div className="accent-list">{(Object.entries(ACCENTS) as [Exclude<AccentName, "custom">, typeof ACCENTS[Exclude<AccentName, "custom">]][]).map(([key,item])=><button key={key} className={themeSettings.accent===key?"accent-choice selected":"accent-choice"} onClick={()=>setThemeSettings((old)=>({...old,accent:key}))}><span style={{background:item.color}}/><small>{item.label}</small></button>)}</div>
           </div>
-          <div className="settings-group"><div><h2>Warna HEX khusus</h2><p>Pilih warna dari palet atau masukkan kode HEX sendiri.</p></div>
-            <div className="hex-palette" aria-label="Palet warna cepat">{["#2563EB","#7C3AED","#DB2777","#E11D48","#EA580C","#CA8A04","#16A34A","#0D9488","#0891B2","#475569"].map((color)=><button key={color} type="button" aria-label={`Gunakan warna ${color}`} title={color} className={themeSettings.accent==="custom" && themeSettings.customHex.toLowerCase()===color.toLowerCase()?"hex-swatch selected":"hex-swatch"} style={{backgroundColor:color}} onClick={()=>setThemeSettings((old)=>({...old,accent:"custom",customHex:color}))}/>)}</div>
-            <div className="custom-color-row"><input aria-label="Pilih warna khusus" type="color" value={/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex)?themeSettings.customHex:"#23694f"} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:e.target.value}))}/><input aria-label="Kode HEX" className="hex-input" value={themeSettings.customHex} maxLength={7} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:e.target.value}))} placeholder="#23694F"/><button className="secondary-button" onClick={()=>setThemeSettings((old)=>({...old,accent:"custom",customHex:/^#[0-9a-fA-F]{6}$/.test(old.customHex)?old.customHex:"#23694f"}))}>Terapkan</button></div>
-            {themeSettings.accent==="custom" && !/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) && <small className="hex-error">Gunakan format HEX 6 digit, misalnya #2563EB.</small>}
+          <div className="settings-group hex-settings-group">
+            <div><h2>Warna HEX khusus</h2><p>Pilih warna khusus melalui pemilih warna dan kode HEX.</p></div>
+            <button type="button" className="hex-open-button" onClick={() => setShowHexModal(true)}>
+              <span className="hex-current-swatch" style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) ? themeSettings.customHex : "#23694f" }}/>
+              <span><strong>Sesuaikan warna</strong><small>{themeSettings.accent === "custom" ? themeSettings.customHex.toUpperCase() : "Buka palet warna khusus"}</small></span>
+              <span className="hex-open-arrow">›</span>
+            </button>
           </div>
           <button className="text-button reset-theme" onClick={()=>setThemeSettings({mode:"system",accent:"green",customHex:"#23694f"})}>Kembalikan tema bawaan</button>
           <p className="settings-footnote">Pengaturan tema tersimpan otomatis di browser perangkat ini.</p>
@@ -311,6 +328,25 @@ export default function HomePage() {
         </section>}
       </div>
 
+      {showHexModal && (
+        <div className="modal-backdrop hex-modal-backdrop" role="presentation" onClick={() => setShowHexModal(false)}>
+          <section className="hex-modal" role="dialog" aria-modal="true" aria-labelledby="hex-modal-title" onClick={(event) => event.stopPropagation()}>
+            <div className="hex-modal-heading">
+              <div><p className="eyebrow">KUSTOMISASI TAMPILAN</p><h2 id="hex-modal-title">Warna HEX khusus</h2><p className="muted">Pilih warna atau masukkan kode HEX.</p></div>
+              <button type="button" className="hex-modal-close" aria-label="Tutup" onClick={() => setShowHexModal(false)}>×</button>
+            </div>
+            <div className="hex-modal-preview"><span style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) ? themeSettings.customHex : "#23694f" }}/><div><small>Warna terpilih</small><strong>{themeSettings.customHex.toUpperCase()}</strong></div></div>
+            <p className="hex-modal-label">Palet warna</p>
+            <div className="hex-palette" aria-label="Palet warna cepat">{["#2563EB","#7C3AED","#DB2777","#E11D48","#EA580C","#CA8A04","#16A34A","#0D9488","#0891B2","#475569"].map((color)=><button key={color} type="button" aria-label={`Gunakan warna ${color}`} title={color} className={themeSettings.accent==="custom" && themeSettings.customHex.toLowerCase()===color.toLowerCase()?"hex-swatch selected":"hex-swatch"} style={{backgroundColor:color}} onClick={()=>setThemeSettings((old)=>({...old,accent:"custom",customHex:color}))}/>)}</div>
+            <div className="hex-modal-controls">
+              <label className="hex-picker-label">Pilih warna<input aria-label="Pilih warna khusus" type="color" value={/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex)?themeSettings.customHex:"#23694f"} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:e.target.value}))}/></label>
+              <label className="hex-code-label">Kode HEX<input aria-label="Kode HEX" className="hex-input" value={themeSettings.customHex} maxLength={7} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:e.target.value}))} placeholder="#23694F"/></label>
+            </div>
+            {themeSettings.accent==="custom" && !/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) && <small className="hex-error">Gunakan format HEX 6 digit, misalnya #2563EB.</small>}
+            <div className="hex-modal-actions"><button type="button" className="secondary-button" onClick={() => setShowHexModal(false)}>Batal</button><button type="button" className="primary-button" disabled={!/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex)} onClick={() => { setThemeSettings((old)=>({...old,accent:"custom"})); setShowHexModal(false); }}>Terapkan warna</button></div>
+          </section>
+        </div>
+      )}
       <nav className="bottom-nav" aria-label="Navigasi utama">
         {([{id:"home",label:"Home"},{id:"exam",label:"Ujian"},{id:"results",label:"Hasil"},{id:"print",label:"Sertifikat"},{id:"settings",label:"Pengaturan"}] as {id:Tab;label:string}[]).map((item)=><button key={item.id} className={tab===item.id?"nav-item active":"nav-item"} onClick={()=>{if(item.id==="exam") startExam(); else {setTab(item.id);if(item.id==="print")setSelectedAttempt(latestAttempt);}}}><span><NavIcon name={item.id}/></span><small>{item.label}</small></button>)}
       </nav>
