@@ -429,7 +429,7 @@ export default function HomePage() {
         </div>
       )}
       <nav className="bottom-nav" aria-label="Navigasi utama">
-        {([{id:"home",label:"Home"},{id:"exam",label:"Ujian"},{id:"results",label:"Hasil"},{id:"print",label:"Sertifikat"},{id:"settings",label:"Pengaturan"}] as {id:Tab;label:string}[]).map((item)=><button key={item.id} className={tab===item.id?"nav-item active":"nav-item"} onClick={()=>{if(item.id==="exam") startExam(); else {setTab(item.id);if(item.id==="print")setSelectedAttempt(latestAttempt);}}}><span><NavIcon name={item.id}/></span><small>{item.label}</small></button>)}
+        {([{id:"home",label:"Home"},{id:"exam",label:"Ujian"},{id:"results",label:"Hasil"},{id:"print",label:"Sertifikat"},{id:"settings",label:"Pengaturan"}] as {id:Exclude<Tab,"course">;label:string}[]).map((item)=><button key={item.id} className={tab===item.id?"nav-item active":"nav-item"} onClick={()=>{if(item.id==="exam") startExam(); else {setTab(item.id);if(item.id==="print")setSelectedAttempt(latestAttempt);}}}><span><NavIcon name={item.id}/></span><small>{item.label}</small></button>)}
       </nav>
 
       {showFinish && <div className="modal-backdrop"><div className="completion-modal"><span className="completion-icon">✓</span><p className="eyebrow">KONFIRMASI</p><h2>Kumpulkan ujian?</h2><p>{answeredCount} dari 50 soal sudah dijawab. Soal yang belum dijawab akan dihitung salah.</p><button className="primary-button full" onClick={submitExam}>Ya, kumpulkan ujian</button><button className="secondary-button full" onClick={()=>setShowFinish(false)}>Kembali mengerjakan</button></div></div>}
