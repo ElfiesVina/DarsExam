@@ -306,7 +306,7 @@ export default function HomePage() {
           <section className="course-list-section">
             <div className="section-title course-list-heading"><div><p className="eyebrow">PROGRAM PEMBELAJARAN</p><h2>Materi kuliah</h2></div><span className="course-count">1 mata kuliah</span></div>
             <button type="button" className="course-card course-card-link" onClick={() => setTab("course")} aria-label="Lihat detail mata kuliah Al-Qur'an">
-              <span className="course-card-copy"><strong>القرآن الكريم</strong><small>Al-Qur’an</small></span>
+              <span className="course-card-copy"><strong>Al-Qur’an</strong></span>
               <span className="course-card-arrow" aria-hidden="true">↗</span>
             </button>
           </section>
