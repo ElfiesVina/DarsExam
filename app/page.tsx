@@ -316,7 +316,7 @@ export default function HomePage() {
                 <span className="course-card-copy"><strong>Al-Qur’an</strong><small className="course-card-level" dir="rtl">المستوى الرابع <span>·</span> Mustawa Rābi‘</small><span className="course-card-meta">15 Dars <i/> 50 Soal</span></span>
               </button>
               <a className="course-card course-card-link adab-course-card" href="/adab" aria-label="Lihat detail mata kuliah Adab">
-                <span className="course-card-copy"><strong>Adab</strong><small className="course-card-level" dir="rtl">الأدب <span>·</span> المستوى الرابع</small><span className="course-card-meta">4 Model Soal <i/> Esai & Hafalan</span></span>
+                <span className="course-card-copy"><strong>Adab</strong><small className="course-card-level" dir="rtl">الأدب <span>·</span> المستوى الرابع</small><span className="course-card-meta">4 Model Soal <i/> Tertulis & Hafalan</span></span>
               </a>
               <a className="course-card course-card-link qiraah-course-card" href="/qiraah" aria-label="Lihat detail mata kuliah Qiraah">
                 <span className="course-card-copy"><strong>Qirā’ah</strong><small className="course-card-level" dir="rtl">القراءة <span>·</span> المستوى الرابع</small><span className="course-card-meta">4 Kelompok <i/> Pemahaman & Kosakata</span></span>
