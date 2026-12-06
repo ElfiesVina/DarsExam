@@ -841,3 +841,31 @@ html[data-theme="dark"] .adab-essay-card select{background:var(--surface);color:
 html[data-theme="dark"] .adab-section-tabs button.active,
 html[data-theme="dark"] .adab-poem-option.chosen{background:color-mix(in srgb,var(--green) 18%,var(--surface));border-color:var(--green);color:var(--green)}
 html[data-theme="dark"] .adab-instruction{background:color-mix(in srgb,var(--green) 13%,var(--surface))}
+
+
+/* Consistent subject banners: outlined titles become solid on interaction. */
+.course-card-copy>strong,
+.course-card h2{
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1.15px #fff;
+  paint-order:stroke fill;
+  transition:color .18s ease,-webkit-text-fill-color .18s ease,-webkit-text-stroke-width .18s ease;
+}
+.course-card-link:hover .course-card-copy>strong,
+.course-card-link:focus-visible .course-card-copy>strong,
+.course-card-link:focus .course-card-copy>strong,
+.course-card-link:active .course-card-copy>strong,
+.course-card:hover h2,
+.course-card:focus-within h2{
+  color:#fff;
+  -webkit-text-fill-color:#fff;
+  -webkit-text-stroke-width:0;
+}
+/* Section titles stay clean: no divider line attached to headings. */
+.course-detail-section{border-top:0;padding-top:18px}
+.course-detail-section h2,
+.course-list-heading h2,
+.content-panel>h1,
+.course-detail-hero h1,
+.exam-heading h1{border:0;text-decoration:none;box-shadow:none}
