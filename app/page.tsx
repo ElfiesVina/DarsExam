@@ -101,16 +101,20 @@ export default function HomePage() {
     return (
       <div className="question-card" key={question.id}>
         <div className="question-meta"><span>السؤال {index + 1} من {questions.length}</span><span>Dars {question.dars}</span></div>
+        <div className="question-type" dir="rtl">{question.type === "word-form" ? "المفرد والجمع" : question.type === "conjugation" ? "تصريف الأفعال مع الضمائر" : question.type === "fill-choice" ? "أكمل الفراغ من بنك الكلمات" : question.type === "fill" ? "أكمل الفراغ" : question.type === "true-false" ? "صحيح أم خطأ" : "اختر الإجابة الصحيحة"}</div>
         <h2 className="arabic-question" dir="rtl">{question.prompt}</h2>
         {question.type === "fill" ? (
           <label className="fill-answer" dir="rtl"><span>اكتب الإجابة هنا</span><input dir="rtl" value={value} onChange={(event) => setAnswer(question.id, event.target.value)} placeholder="اكتب إجابتك..." autoComplete="off" /></label>
         ) : (
-          <div className="answer-options" dir="rtl">
+          <div className="answer-options-wrap" dir="rtl">
+            {question.type === "fill-choice" && <p className="word-bank-label">بنك الكلمات — اختر الكلمة المناسبة:</p>}
+            <div className="answer-options">
             {(question.options ?? []).map((option, optionIndex) => (
               <button key={option} className={value === option ? "answer-option chosen" : "answer-option"} onClick={() => setAnswer(question.id, option)}>
                 <span className="option-letter">{["أ","ب","ج","د"][optionIndex] ?? "•"}</span><span>{option}</span><span className="option-radio">{value === option ? "✓" : ""}</span>
               </button>
             ))}
+            </div>
           </div>
         )}
       </div>
