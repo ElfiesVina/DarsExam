@@ -161,3 +161,62 @@ html[data-theme="dark"] .jump.active{background:var(--green);border-color:var(--
 a,a:visited{color:var(--green)}
 a:hover,a:active{color:var(--green-dark)}
 html[data-theme="dark"] .empty-banner{background:color-mix(in srgb,var(--green) 15%,var(--surface))}
+
+
+/* Accent-aware surfaces: keep dark UI neutral instead of hard-coded green. */
+html[data-theme="dark"] .bottom-nav{
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  border-color:var(--line);
+}
+html[data-theme="dark"] .entry-screen{
+  background:radial-gradient(circle at 80% 20%,color-mix(in srgb,var(--green) 16%,transparent),transparent 32%),var(--paper);
+}
+html[data-theme="dark"] .entry-form input,
+html[data-theme="dark"] .fill-answer input,
+html[data-theme="dark"] .hex-input,
+html[data-theme="dark"] .custom-color-row input[type=color],
+html[data-theme="dark"] .theme-mode,
+html[data-theme="dark"] .accent-choice,
+html[data-theme="dark"] .secondary-button,
+html[data-theme="dark"] .exit-exam,
+html[data-theme="dark"] .jump{
+  background:var(--surface-raised);
+  color:var(--ink);
+  border-color:var(--line);
+}
+html[data-theme="dark"] .option-letter{
+  background:var(--surface-soft);
+  color:var(--ink);
+}
+html[data-theme="dark"] .empty-banner,
+html[data-theme="dark"] .answer-option:hover:not(.chosen),
+html[data-theme="dark"] .question-type{
+  background:var(--surface-soft);
+}
+html[data-theme="dark"] .answer-option:hover:not(.chosen){
+  color:var(--ink);
+  border-color:var(--green);
+}
+html[data-theme="dark"] .jump.answered{
+  background:var(--surface-soft);
+  border-color:color-mix(in srgb,var(--green) 38%,var(--line));
+  color:var(--ink);
+}
+html[data-theme="dark"] .theme-preview.dark{
+  background:var(--surface-raised);
+}
+html[data-theme="dark"] .theme-preview.dark i{
+  background:var(--green);
+}
+html[data-theme="dark"] .theme-preview.dark i:nth-child(2){
+  background:color-mix(in srgb,var(--green) 34%,var(--surface));
+}
+html[data-theme="dark"] .theme-preview.dark i:nth-child(3){
+  background:color-mix(in srgb,var(--green) 58%,var(--surface));
+}
+html[data-theme="dark"] .hex-swatch{
+  border-color:var(--surface);
+}
+html[data-theme="dark"] .answer-option.chosen{
+  background:color-mix(in srgb,var(--green) 20%,var(--surface));
+}
