@@ -1,35 +1,32 @@
-# DarsNote starter
+# LatihanSoal
 
-Prototipe antarmuka mobile-first untuk DarsNote. Saat ini transkrip yang tampil adalah data demo/manual, **belum merekam audio dan belum terhubung ke AI**.
+Website responsif untuk latihan dan ujian mata kuliah. Proyek ini menggunakan Next.js, React, dan TypeScript.
 
-## Kebutuhan
-- Node.js 20.9 atau lebih baru
-- npm
-- Editor kode, misalnya VS Code
+## Fitur fondasi
+- Form identitas peserta (nama, kelas, qism).
+- Dashboard mata kuliah.
+- Navigasi Home, Ujian, Hasil, dan Cetak.
+- Penyimpanan profil dan riwayat hasil menggunakan localStorage.
+- Tampilan koreksi jawaban dan cetak / simpan sebagai PDF.
+- Layout responsif untuk ponsel dan desktop.
 
-## Jalankan di komputer
-1. Ekstrak ZIP ini.
-2. Buka terminal di folder `darsnote-starter`.
-3. Jalankan:
+## Mata kuliah pertama
+**القرآن الكريم — المستوى الرابع**
 
-   ```bash
-   npm install
-   npm run dev
-   ```
+Rencana ujian: 50 soal dari Dars 1–15, nilai maksimal 100 (2 poin per soal). Bank soal di `lib/questions.ts` sengaja belum diisi sampai PDF sumber resmi tersedia. Soal tidak boleh direka atau diambil dari materi di luar PDF.
 
-4. Buka `http://localhost:3000`.
+## Menjalankan secara lokal
+Persyaratan: Node.js 20.9+.
 
-Untuk membuka dari HP Android yang berada di jaringan Wi-Fi yang sama, jalankan `npm run dev -- --hostname 0.0.0.0`, lalu buka alamat IP lokal komputer dengan port `3000`. Ini hanya untuk pengembangan lokal.
+```bash
+npm install
+npm run dev
+```
 
-## Tahap berikutnya
-1. Buat backend route untuk membuat sesi transkripsi dengan aman.
-2. Integrasikan streaming audio dan event transkrip.
-3. Tampilkan partial transcript dan final transcript tanpa menggandakan teks.
-4. Kirim segmen final ke layanan terjemahan/penjelasan.
-5. Tambahkan penyimpanan sesi dan dukungan PWA.
+Buka http://localhost:3000.
 
-## Keamanan
-- Jangan pernah menaruh API key di komponen frontend atau variabel `NEXT_PUBLIC_*`.
-- Gunakan HTTPS untuk deployment dan akses mikrofon.
-- Minta izin sebelum merekam, tampilkan status rekaman dengan jelas, dan beri kontrol berhenti.
-- Periksa kebijakan kampus dan persetujuan dosen sebelum merekam kuliah.
+## Deployment
+Repository ini dapat dihubungkan ke Vercel. Gunakan perintah build standar Next.js.
+
+## Catatan penyimpanan
+Profil dan hasil saat ini tersimpan di localStorage browser. Artinya, data hanya tersedia pada browser/perangkat yang sama dan belum tersinkron antar pengguna atau perangkat. Untuk penggunaan ujian resmi multi-peserta, diperlukan backend dan autentikasi.
