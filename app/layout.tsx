@@ -2,15 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DarsNote — Asisten Kuliah",
-  description: "Transkrip kuliah Arab, terjemahan Indonesia, dan penjelasan istilah.",
-  applicationName: "DarsNote",
+  title: "LatihanSoal — Portal Latihan & Ujian",
+  description: "Website latihan dan ujian dengan penilaian otomatis, riwayat hasil, dan cetak PDF.",
+  applicationName: "LatihanSoal",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="id">
-      <body>{children}</body>
-    </html>
-  );
+  return <html lang="id"><body>{children}</body></html>;
 }
