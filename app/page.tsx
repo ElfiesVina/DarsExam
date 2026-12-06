@@ -86,12 +86,29 @@ export default function HomePage() {
     root.style.setProperty("--green", activeColor);
     root.style.setProperty("--green-dark", `color-mix(in srgb, ${activeColor} 76%, #000)`);
     root.style.setProperty("--pale", `color-mix(in srgb, ${activeColor} 9%, white)`);
-    // Latar halaman mengikuti warna aksen dengan campuran tipis agar tetap lembut.
-    const pageTint = themeSettings.mode === "dark"
-      ? `color-mix(in srgb, ${activeColor} 13%, #101512)`
+    // Seluruh permukaan UI memakai turunan warna aksen yang sama.
+    const isDark = themeSettings.mode === "dark";
+    const pageTint = isDark
+      ? `color-mix(in srgb, ${activeColor} 13%, #101116)`
       : `color-mix(in srgb, ${activeColor} 7%, #ffffff)`;
+    const surface = isDark
+      ? `color-mix(in srgb, ${activeColor} 5%, #191a20)`
+      : `color-mix(in srgb, ${activeColor} 1.5%, #ffffff)`;
+    const surfaceRaised = isDark
+      ? `color-mix(in srgb, ${activeColor} 8%, #22232b)`
+      : `color-mix(in srgb, ${activeColor} 2.5%, #ffffff)`;
+    const surfaceSoft = isDark
+      ? `color-mix(in srgb, ${activeColor} 14%, #292a33)`
+      : `color-mix(in srgb, ${activeColor} 6%, #ffffff)`;
+    const borderColor = isDark
+      ? `color-mix(in srgb, ${activeColor} 13%, #3b3d46)`
+      : `color-mix(in srgb, ${activeColor} 12%, #e5e7eb)`;
     root.style.setProperty("--paper", pageTint);
-    root.dataset.theme = themeSettings.mode === "dark" ? "dark" : "light";
+    root.style.setProperty("--surface", surface);
+    root.style.setProperty("--surface-raised", surfaceRaised);
+    root.style.setProperty("--surface-soft", surfaceSoft);
+    root.style.setProperty("--line", borderColor);
+    root.dataset.theme = isDark ? "dark" : "light";
   }, [themeSettings]);
 
   const currentQuestion = questions[activeQuestion];
