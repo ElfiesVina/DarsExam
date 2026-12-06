@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { questions, type Question } from "@/lib/questions";
 
 type Participant = { name: string; className: string; qism: string };
