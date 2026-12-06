@@ -69,11 +69,11 @@ export default function AdabCoursePage() {
           </section>
           <div className="adab-preparation-note">
             <strong>Persiapan bank soal</strong>
-            <p>Struktur empat model sudah dipetakan. Daftar 10 kosakata, lima pertanyaan periode sastra, teks khutbah, dan lima pilihan syair akan dimasukkan sesuai kisi-kisi serta materi sumber agar tidak ada soal yang dibuat-buat.</p>
+            <p>Empat model soal sudah tersedia. Kosakata dan pilihan syair yang ditelusuri dari buku ditandai sebagai bahan rujukan; beberapa detail masih perlu dicocokkan dengan kisi-kisi resmi.</p>
           </div>
           <div className="course-start-area">
-            <div><strong>Materi ujian Adab</strong><p>Halaman ujian akan diaktifkan setelah isi soal dari kisi-kisi dimasukkan dan diperiksa.</p></div>
-            <button type="button" className="primary-button full" disabled>Bank soal sedang disiapkan</button>
+            <div><strong>Sudah siap mengerjakan?</strong><p>Jawaban tersimpan otomatis di browser perangkat ini. Penilaian uraian dilakukan terpisah.</p></div>
+            <Link className="primary-button full adab-link-button" href="/adab/exam">Mulai ujian Adab <span>→</span></Link>
           </div>
         </section>
       </div>
