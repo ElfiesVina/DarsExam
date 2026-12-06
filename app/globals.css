@@ -220,3 +220,50 @@ html[data-theme="dark"] .hex-swatch{
 html[data-theme="dark"] .answer-option.chosen{
   background:color-mix(in srgb,var(--green) 20%,var(--surface));
 }
+
+/* Correct theme-aware text colors in the exam and review screens. */
+.arabic-question{color:var(--ink)}
+.review-row p,.review-row em{color:var(--muted)}
+.entry-form label{color:var(--ink)}
+html[data-theme="dark"] .arabic-question,
+html[data-theme="dark"] .review-row p,
+html[data-theme="dark"] .review-row em,
+html[data-theme="dark"] .entry-form label{color:var(--ink)}
+html[data-theme="dark"] .review-row small{color:var(--muted)}
+
+/* Smooth, restrained motion across controls, surfaces, and page sections. */
+*,*::before,*::after{
+  transition-property:background-color,color,border-color,box-shadow,opacity,transform,filter;
+  transition-duration:220ms;
+  transition-timing-function:cubic-bezier(.2,.7,.2,1);
+}
+@keyframes soft-enter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.page-content>*,
+.entry-card,
+.entry-decoration,
+.completion-modal{
+  animation:soft-enter 420ms cubic-bezier(.2,.7,.2,1) both;
+}
+.page-content>*:nth-child(2){animation-delay:35ms}
+.page-content>*:nth-child(3){animation-delay:65ms}
+.page-content>*:nth-child(4){animation-delay:95ms}
+.answer-option:hover:not(:disabled),
+.theme-mode:hover:not(:disabled),
+.accent-choice:hover:not(:disabled),
+.hex-swatch:hover:not(:disabled),
+.jump:hover:not(:disabled),
+.nav-item:hover:not(:disabled){
+  transform:translateY(-1px);
+}
+button:active:not(:disabled){transform:scale(.985)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
