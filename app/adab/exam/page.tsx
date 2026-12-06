@@ -68,7 +68,7 @@ export default function AdabExamPage() {
   }, [answers, section, submitted]);
 
   const completed = useMemo(() => answers.vocab.filter(x => x.trim()).length + answers.eras.filter(x => x.trim()).length + answers.text.filter(x => x.trim()).length + (answers.poem ? 1 : 0) + (answers.verses.trim() ? 1 : 0), [answers]);
-  const total = 21;
+  const total = 20;
   const updateArray = (key: "vocab" | "eras" | "text", index: number, value: string) => setAnswers(old => ({ ...old, [key]: old[key].map((v, i) => i === index ? value : v) }));
 
   const submit = () => {
