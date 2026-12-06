@@ -69,18 +69,24 @@ export default function HomePage() {
     const root = document.documentElement;
     const accent = ACCENTS[themeSettings.accent as Exclude<AccentName, "custom">] ?? ACCENTS.green;
     const custom = /^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) ? themeSettings.customHex : "#23694f";
-    const activeColor = themeSettings.accent === "custom" ? custom : accent.color;
+    let activeColor = themeSettings.accent === "custom" ? custom : accent.color;
+
+    // Device mengambil warna aksen sistem operasi melalui CSS system color AccentColor.
+    if (themeSettings.mode === "device") {
+      const probe = document.createElement("span");
+      probe.style.color = "AccentColor";
+      probe.style.position = "absolute";
+      probe.style.visibility = "hidden";
+      document.body.appendChild(probe);
+      const deviceColor = window.getComputedStyle(probe).color;
+      probe.remove();
+      if (deviceColor && deviceColor !== "AccentColor") activeColor = deviceColor;
+    }
+
     root.style.setProperty("--green", activeColor);
-    root.style.setProperty("--green-dark", themeSettings.accent === "custom" ? `color-mix(in srgb, ${custom} 76%, #000)` : accent.dark);
-    root.style.setProperty("--pale", themeSettings.accent === "custom" ? `color-mix(in srgb, ${custom} 9%, white)` : accent.pale);
-    const applyDeviceTheme = () => {
-      const dark = themeSettings.mode === "dark" || (themeSettings.mode === "device" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      root.dataset.theme = dark ? "dark" : "light";
-    };
-    applyDeviceTheme();
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    media.addEventListener?.("change", applyDeviceTheme);
-    return () => media.removeEventListener?.("change", applyDeviceTheme);
+    root.style.setProperty("--green-dark", `color-mix(in srgb, ${activeColor} 76%, #000)`);
+    root.style.setProperty("--pale", `color-mix(in srgb, ${activeColor} 9%, white)`);
+    root.dataset.theme = themeSettings.mode === "dark" ? "dark" : "light";
   }, [themeSettings]);
 
   const currentQuestion = questions[activeQuestion];
@@ -198,13 +204,14 @@ export default function HomePage() {
           <p className="eyebrow">PREFERENSI APLIKASI</p><h1>Pengaturan</h1><p className="muted">Atur tampilan LatihanSoal sesuai kenyamananmu.</p>
           <div className="settings-group"><div><h2>Tema tampilan</h2><p>Pilih mode warna aplikasi.</p></div>
             <div className="theme-mode-grid">
-              {([{id:"system",label:"System",detail:"Hijau bawaan"},{id:"device",label:"Device",detail:"Ikuti perangkat"},{id:"light",label:"Light",detail:"Terang"},{id:"dark",label:"Dark",detail:"Gelap"}] as {id:ThemeMode;label:string;detail:string}[]).map((item)=><button key={item.id} className={themeSettings.mode===item.id?"theme-mode selected":"theme-mode"} onClick={()=>setThemeSettings((old)=>({...old,mode:item.id}))}><span className={`theme-preview ${item.id}`}><i/><i/><i/></span><strong>{item.label}</strong><small>{item.detail}</small></button>)}
+              {([{id:"system",label:"System",detail:"Hijau bawaan"},{id:"device",label:"Device",detail:"Warna aksen perangkat"},{id:"light",label:"Light",detail:"Terang"},{id:"dark",label:"Dark",detail:"Gelap"}] as {id:ThemeMode;label:string;detail:string}[]).map((item)=><button key={item.id} className={themeSettings.mode===item.id?"theme-mode selected":"theme-mode"} onClick={()=>setThemeSettings((old)=>({...old,mode:item.id}))}><span className={`theme-preview ${item.id}`}><i/><i/><i/></span><strong>{item.label}</strong><small>{item.detail}</small></button>)}
             </div>
           </div>
           <div className="settings-group"><div><h2>Warna aksen</h2><p>Pilih warna utama untuk tombol, ikon, dan penanda aktif.</p></div>
             <div className="accent-list">{(Object.entries(ACCENTS) as [Exclude<AccentName, "custom">, typeof ACCENTS[Exclude<AccentName, "custom">]][]).map(([key,item])=><button key={key} className={themeSettings.accent===key?"accent-choice selected":"accent-choice"} onClick={()=>setThemeSettings((old)=>({...old,accent:key}))}><span style={{background:item.color}}/><small>{item.label}</small></button>)}</div>
           </div>
-          <div className="settings-group"><div><h2>Warna HEX khusus</h2><p>Masukkan kode warna sendiri atau gunakan pemilih warna.</p></div>
+          <div className="settings-group"><div><h2>Warna HEX khusus</h2><p>Pilih warna dari palet atau masukkan kode HEX sendiri.</p></div>
+            <div className="hex-palette" aria-label="Palet warna cepat">{["#2563EB","#7C3AED","#DB2777","#E11D48","#EA580C","#CA8A04","#16A34A","#0D9488","#0891B2","#475569"].map((color)=><button key={color} type="button" aria-label={`Gunakan warna ${color}`} title={color} className={themeSettings.accent==="custom" && themeSettings.customHex.toLowerCase()===color.toLowerCase()?"hex-swatch selected":"hex-swatch"} style={{backgroundColor:color}} onClick={()=>setThemeSettings((old)=>({...old,accent:"custom",customHex:color}))}/>)}</div>
             <div className="custom-color-row"><input aria-label="Pilih warna khusus" type="color" value={/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex)?themeSettings.customHex:"#23694f"} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:e.target.value}))}/><input aria-label="Kode HEX" className="hex-input" value={themeSettings.customHex} maxLength={7} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:e.target.value}))} placeholder="#23694F"/><button className="secondary-button" onClick={()=>setThemeSettings((old)=>({...old,accent:"custom",customHex:/^#[0-9a-fA-F]{6}$/.test(old.customHex)?old.customHex:"#23694f"}))}>Terapkan</button></div>
             {themeSettings.accent==="custom" && !/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) && <small className="hex-error">Gunakan format HEX 6 digit, misalnya #2563EB.</small>}
           </div>
