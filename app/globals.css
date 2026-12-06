@@ -13,3 +13,28 @@
 .review-arabic{font:17px/1.8 Amiri,serif!important;text-align:right}.review-row em{display:block;margin-top:5px;font-size:10px;color:#607168;font-style:normal;line-height:1.6}.reference-note{display:block;margin-top:3px;color:#a08a67!important}.certificate{background:#fff;padding:15px;margin:20px 0;border:1px solid var(--line)}.certificate-frame{border:5px double #b8c9b9;padding:clamp(18px,5vw,42px);text-align:center;position:relative}.certificate-brand{display:flex;justify-content:center;align-items:center;gap:10px;text-align:left}.certificate-brand>div{display:grid;gap:3px}.certificate-brand strong{font-size:18px}.certificate-brand small{font-size:8px;letter-spacing:1.5px;color:var(--muted)}.certificate-kicker{font:22px Amiri,serif;color:var(--green);margin:25px 0 5px}.certificate-frame h1{font-size:clamp(20px,3.5vw,29px);letter-spacing:1px}.certificate-sub{font-size:11px;color:var(--muted);margin-top:25px}.certificate-frame h2{font:700 clamp(24px,4vw,34px) Amiri,serif;color:var(--green);border-bottom:1px solid #c7d6c9;padding:0 0 12px;margin:8px auto;width:min(100%,440px)}.certificate-body{font-size:11px;color:var(--muted);margin-top:20px}.certificate-frame h3{font:700 24px Amiri,serif;margin:7px 0 18px}.certificate-score{display:grid;gap:2px;margin:15px auto;padding:12px;background:#f1f6f1;width:min(100%,240px);border-radius:12px}.certificate-score span{font-size:10px;color:var(--muted)}.certificate-score strong{font-size:34px;color:var(--green)}.certificate-score small{font-size:12px;color:var(--muted)}.certificate-details{display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:left;margin:20px auto;max-width:500px}.certificate-details div{display:grid;gap:5px;border-bottom:1px solid var(--line);padding-bottom:7px}.certificate-details span,.certificate-footer span{font-size:9px;color:var(--muted)}.certificate-details strong{font-size:11px}.certificate-footer{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:35px auto 0;max-width:500px}.certificate-footer div{display:grid;gap:25px}.certificate-footer i{border-top:1px solid #87958b}.certificate-id{font-size:8px;color:#9aa59c;margin:25px 0 0}.brand-button{border:0;background:transparent;padding:0}
 @media(max-width:560px){.exam-heading{display:block}.exit-exam{margin:8px 0 0}.question-navigation{flex-wrap:wrap}.question-navigation>span{order:3;width:100%;text-align:center}.question-navigation .primary-button,.question-navigation .secondary-button{flex:1;justify-content:center}.question-jump>div{gap:4px}.jump{font-size:9px;border-radius:6px}.certificate-details{gap:10px}.certificate-footer{gap:20px}}
 @media print{body{background:#fff!important}.topbar,.bottom-nav,.no-print,.print-panel>.muted,.print-panel>.primary-button{display:none!important}.app-shell{padding:0}.page-content{width:100%;padding:0}.print-panel{border:0;padding:0}.certificate{border:0;padding:0;margin:0}.certificate-frame{min-height:95vh;display:flex;flex-direction:column;justify-content:center;border:7px double #9bad9c;print-color-adjust:exact;-webkit-print-color-adjust:exact}.certificate-score{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Mobile overflow and Arabic exercise layout fixes */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+.app-shell,.page-content,.exam-panel,.question-card,.answer-options-wrap{min-width:0;max-width:100%}
+.page-content{overflow-wrap:anywhere}
+.question-card{width:100%;overflow:hidden}
+.answer-options-wrap{width:100%}
+.answer-options{width:100%;min-width:0}
+.answer-option{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.answer-option>span:nth-child(2){min-width:0;flex:1;overflow-wrap:anywhere}
+.fill-answer{width:100%;min-width:0}
+.fill-answer input{display:block;width:100%;max-width:100%;min-width:0}
+.question-type{display:inline-flex;max-width:100%;margin-top:12px;padding:5px 9px;border-radius:20px;background:#f0f5f0;color:var(--green);font:600 10px/1.5 'DM Sans',sans-serif}
+.word-bank-label{margin:0 0 9px;color:var(--muted);font:600 11px 'DM Sans',sans-serif}
+@media(max-width:560px){
+  .page-content{width:calc(100% - 24px);padding-left:0;padding-right:0}
+  .exam-panel{padding:13px;border-radius:14px}
+  .question-card{padding:13px;border-radius:12px}
+  .arabic-question{font-size:23px;overflow-wrap:anywhere}
+  .answer-option{padding:10px 9px;gap:8px;font-size:15px}
+  .fill-answer input{padding:12px 10px;font-size:17px}
+  .question-navigation{gap:7px}
+  .question-navigation .primary-button,.question-navigation .secondary-button{min-width:0;padding:11px 9px;font-size:10px}
+}
