@@ -33,6 +33,24 @@ function NavIcon({ name }: { name: "home" | "exam" | "results" | "print" | "sett
 const PROFILE_KEY = "latihansoal-participant";
 const RESULTS_KEY = "latihansoal-results";
 
+function hslToHex(hue: number) {
+  const h = ((hue % 360) + 360) % 360;
+  const c = 0.72 * (1 - Math.abs(2 * 0.42 - 1));
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = 0.42 - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return "#" + [r, g, b].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("");
+}
+
+function hexToHue(hex: string) {
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return 145;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min;
+  if (!delta) return 145;
+  let hue = max === r ? ((g - b) / delta) % 6 : max === g ? (b - r) / delta + 2 : (r - g) / delta + 4;
+  return Math.round((hue * 60 + 360) % 360);
+}
+
 function normalize(value: string) {
   return value.trim().replace(/[ًٌٍَُِّْـٰ]/g, "").replace(/\s+/g, " ").toLowerCase();
 }
@@ -339,7 +357,7 @@ export default function HomePage() {
             <p className="hex-modal-label">Palet warna</p>
             <div className="hex-palette" aria-label="Palet warna cepat">{["#2563EB","#7C3AED","#DB2777","#E11D48","#EA580C","#CA8A04","#16A34A","#0D9488","#0891B2","#475569"].map((color)=><button key={color} type="button" aria-label={`Gunakan warna ${color}`} title={color} className={themeSettings.accent==="custom" && themeSettings.customHex.toLowerCase()===color.toLowerCase()?"hex-swatch selected":"hex-swatch"} style={{backgroundColor:color}} onClick={()=>setThemeSettings((old)=>({...old,accent:"custom",customHex:color}))}/>)}</div>
             <div className="hex-modal-controls">
-              <label className="hex-picker-label">Pilih warna<input aria-label="Pilih warna khusus" type="color" value={/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex)?themeSettings.customHex:"#23694f"} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:e.target.value}))}/></label>
+              <label className="hex-hue-label">Spektrum warna<input aria-label="Geser untuk memilih warna" className="hex-hue-slider" type="range" min="0" max="359" value={hexToHue(themeSettings.customHex)} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:hslToHex(Number(e.target.value))}))}/><span className="hue-range-labels"><span>Hangat</span><span>Dingin</span><span>Segar</span></span></label>
               <label className="hex-code-label">Kode HEX<input aria-label="Kode HEX" className="hex-input" value={themeSettings.customHex} maxLength={7} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:e.target.value}))} placeholder="#23694F"/></label>
             </div>
             {themeSettings.accent==="custom" && !/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) && <small className="hex-error">Gunakan format HEX 6 digit, misalnya #2563EB.</small>}
