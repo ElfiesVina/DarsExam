@@ -95,6 +95,7 @@ export default function HomePage() {
       const savedTheme = localStorage.getItem(THEME_KEY);
       if (savedTheme) setThemeSettings({ ...{ mode: "system", accent: "green", customHex: "#23694f", contrast: 50 }, ...JSON.parse(savedTheme) });
       if (profile) { setParticipant(JSON.parse(profile)); setRegistered(true); }
+      if (new URLSearchParams(window.location.search).get("tab") === "results") setTab("results");
       if (history) setAttempts(JSON.parse(history));
       const adabHistory = JSON.parse(localStorage.getItem("latihansoal-adab-attempts") || "[]");
       const qiraahHistory = JSON.parse(localStorage.getItem("latihansoal-qiraah-attempts") || "[]");
