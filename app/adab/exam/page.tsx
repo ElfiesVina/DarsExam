@@ -84,10 +84,10 @@ export default function AdabExamPage() {
   if (submitted) return (
     <main className="app-shell"><header className="topbar"><Link className="brand-lockup brand-button" href="/"><span className="brand-symbol">ل</span><span>Latihan<span>Soal</span></span></Link></header>
       <div className="page-content"><section className="content-panel adab-submitted">
-        <span className="completion-icon">✓</span><p className="eyebrow">JAWABAN TERSIMPAN</p><h1>Ujian Adab selesai dikerjakan.</h1>
-        <p className="muted">Jawaban tertulis telah disimpan di browser perangkat ini. Karena sebagian besar soal berbentuk uraian, nilai akhir belum dapat ditentukan otomatis dan perlu diperiksa menggunakan kunci serta rubrik.</p>
+        <span className="completion-icon">✓</span><p className="eyebrow">UJIAN TERCATAT</p><h1>Ujian Adab selesai dikerjakan.</h1>
+        <p className="muted">Jawaban tertulis tersimpan. Buka riwayat hasil untuk melihat kembali jawaban yang telah dikumpulkan.</p>
         <div className="adab-submitted-summary"><strong>{participant?.name || "Peserta"}</strong><span>{completed} dari {total} kolom terisi</span><span>Status: menunggu penilaian</span></div>
-        <Link className="primary-button full adab-link-button" href="/adab">Kembali ke halaman Adab <span>→</span></Link>
+        <Link className="primary-button full adab-link-button" href="/?tab=results">Lihat hasil ujian <span>→</span></Link>
       </section></div>
     </main>
   );
