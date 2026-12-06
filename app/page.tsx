@@ -9,7 +9,7 @@ type Attempt = { id: string; course: string; date: string; score: number; correc
 type Tab = "home" | "course" | "exam" | "results" | "print" | "settings";
 type ThemeMode = "system" | "device" | "light" | "dark";
 type AccentName = "green" | "blue" | "purple" | "rose" | "amber" | "custom";
-type ThemeSettings = { mode: ThemeMode; accent: AccentName; customHex: string };
+type ThemeSettings = { mode: ThemeMode; accent: AccentName; customHex: string; contrast: number };
 const THEME_KEY = "latihansoal-theme";
 const ACCENTS: Record<Exclude<AccentName, "custom">, { label: string; color: string; dark: string; pale: string }> = {
   green: { label: "Hijau", color: "#23694f", dark: "#174d3a", pale: "#edf4ee" },
@@ -42,22 +42,24 @@ const QUESTION_TYPES: { type: Question["type"]; label: string }[] = [
 const PROFILE_KEY = "latihansoal-participant";
 const RESULTS_KEY = "latihansoal-results";
 
-function hslToHex(hue: number) {
-  const h = ((hue % 360) + 360) % 360;
-  const c = 0.72 * (1 - Math.abs(2 * 0.42 - 1));
-  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
-  const m = 0.42 - c / 2;
-  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
-  return "#" + [r, g, b].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("");
-}
-
-function hexToHue(hex: string) {
-  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return 145;
+function hexToHsl(hex: string) {
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return { h: 145, s: 48, l: 42 };
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
   const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min;
-  if (!delta) return 145;
-  let hue = max === r ? ((g - b) / delta) % 6 : max === g ? (b - r) / delta + 2 : (r - g) / delta + 4;
-  return Math.round((hue * 60 + 360) % 360);
+  let h = 0;
+  const l = (max + min) / 2;
+  const s = delta === 0 ? 0 : delta / (1 - Math.abs(2 * l - 1));
+  if (delta !== 0) h = max === r ? ((g - b) / delta) % 6 : max === g ? (b - r) / delta + 2 : (r - g) / delta + 4;
+  return { h: Math.round((h * 60 + 360) % 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+
+function hslToHex(hue: number, saturation: number, lightness: number) {
+  const h = ((hue % 360) + 360) % 360, s = Math.max(0, Math.min(100, saturation)) / 100, l = Math.max(0, Math.min(100, lightness)) / 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return "#" + [r, g, b].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("");
 }
 
 function normalize(value: string) {
@@ -78,16 +80,17 @@ export default function HomePage() {
   const [activeQuestion, setActiveQuestion] = useState(0);
   const [selectedAttempt, setSelectedAttempt] = useState<Attempt | null>(null);
   const [showFinish, setShowFinish] = useState(false);
-  const [themeSettings, setThemeSettings] = useState<ThemeSettings>({ mode: "system", accent: "green", customHex: "#23694f" });
+  const [themeSettings, setThemeSettings] = useState<ThemeSettings>({ mode: "system", accent: "green", customHex: "#23694f", contrast: 50 });
   const [themeReady, setThemeReady] = useState(false);
   const [showHexModal, setShowHexModal] = useState(false);
+  const [hexDraft, setHexDraft] = useState({ h: 145, s: 48, l: 42 });
 
   useEffect(() => {
     try {
       const profile = localStorage.getItem(PROFILE_KEY);
       const history = localStorage.getItem(RESULTS_KEY);
       const savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme) setThemeSettings({ ...{ mode: "system", accent: "green", customHex: "#23694f" }, ...JSON.parse(savedTheme) });
+      if (savedTheme) setThemeSettings({ ...{ mode: "system", accent: "green", customHex: "#23694f", contrast: 50 }, ...JSON.parse(savedTheme) });
       if (profile) { setParticipant(JSON.parse(profile)); setRegistered(true); }
       if (history) setAttempts(JSON.parse(history));
     } catch { /* corrupted local data is ignored safely */ }
@@ -125,18 +128,21 @@ export default function HomePage() {
       // Device mengikuti aksen sekaligus skema terang/gelap milik perangkat.
       const isDark = themeSettings.mode === "dark" ||
         (themeSettings.mode === "device" && deviceScheme.matches);
+      const contrast = Math.max(0, Math.min(100, themeSettings.contrast ?? 50));
+      const pageTintStrength = 5 + contrast * 0.09;
       const pageTint = isDark
-        ? `color-mix(in srgb, ${activeColor} 13%, #101116)`
-        : `color-mix(in srgb, ${activeColor} 7%, #ffffff)`;
+        ? `color-mix(in srgb, ${activeColor} ${pageTintStrength}%, #101116)`
+        : `color-mix(in srgb, ${activeColor} ${pageTintStrength * 0.55}%, #ffffff)`;
       const surface = isDark
         ? `color-mix(in srgb, ${activeColor} 5%, #191a20)`
         : `color-mix(in srgb, ${activeColor} 1.5%, #ffffff)`;
       const surfaceRaised = isDark
         ? `color-mix(in srgb, ${activeColor} 8%, #22232b)`
         : `color-mix(in srgb, ${activeColor} 2.5%, #ffffff)`;
+      const surfaceSoftStrength = 4 + contrast * 0.1;
       const surfaceSoft = isDark
-        ? `color-mix(in srgb, ${activeColor} 14%, #292a33)`
-        : `color-mix(in srgb, ${activeColor} 6%, #ffffff)`;
+        ? `color-mix(in srgb, ${activeColor} ${surfaceSoftStrength + 5}%, #292a33)`
+        : `color-mix(in srgb, ${activeColor} ${surfaceSoftStrength}%, #ffffff)`;
       const borderColor = isDark
         ? `color-mix(in srgb, ${activeColor} 13%, #3b3d46)`
         : `color-mix(in srgb, ${activeColor} 12%, #e5e7eb)`;
@@ -291,13 +297,13 @@ export default function HomePage() {
           </div>
           <div className="settings-group hex-settings-group">
             <div><h2>Warna HEX khusus</h2><p>Pilih warna khusus melalui pemilih warna dan kode HEX.</p></div>
-            <button type="button" className="hex-open-button" onClick={() => setShowHexModal(true)}>
+            <button type="button" className="hex-open-button" onClick={() => { setHexDraft(hexToHsl(themeSettings.customHex)); setShowHexModal(true); }}>
               <span className="hex-current-swatch" style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) ? themeSettings.customHex : "#23694f" }}/>
               <span><strong>Sesuaikan warna</strong><small>{themeSettings.accent === "custom" ? themeSettings.customHex.toUpperCase() : "Buka palet warna khusus"}</small></span>
               <span className="hex-open-arrow">›</span>
             </button>
           </div>
-          <button className="text-button reset-theme" onClick={()=>setThemeSettings({mode:"system",accent:"green",customHex:"#23694f"})}>Kembalikan tema bawaan</button>
+          <button className="text-button reset-theme" onClick={()=>setThemeSettings({mode:"system",accent:"green",customHex:"#23694f",contrast:50})}>Kembalikan tema bawaan</button>
           <p className="settings-footnote">Pengaturan tema tersimpan otomatis di browser perangkat ini.</p>
         </section>}
 
@@ -399,12 +405,23 @@ export default function HomePage() {
               <div><p className="eyebrow">KUSTOMISASI TAMPILAN</p><h2 id="hex-modal-title">Warna HEX khusus</h2><p className="muted">Pilih warna atau masukkan kode HEX.</p></div>
               <button type="button" className="hex-modal-close" aria-label="Tutup" onClick={() => setShowHexModal(false)}>×</button>
             </div>
-            <div className="hex-modal-preview"><span style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) ? themeSettings.customHex : "#23694f" }}/><div><small>Warna terpilih</small><strong>{themeSettings.customHex.toUpperCase()}</strong></div></div>
-            <p className="hex-modal-label">Palet warna</p>
-            <div className="hex-palette" aria-label="Palet warna cepat">{["#2563EB","#7C3AED","#DB2777","#E11D48","#EA580C","#CA8A04","#16A34A","#0D9488","#0891B2","#475569"].map((color)=><button key={color} type="button" aria-label={`Gunakan warna ${color}`} title={color} className={themeSettings.accent==="custom" && themeSettings.customHex.toLowerCase()===color.toLowerCase()?"hex-swatch selected":"hex-swatch"} style={{backgroundColor:color}} onClick={()=>setThemeSettings((old)=>({...old,accent:"custom",customHex:color}))}/>)}</div>
-            <div className="hex-modal-controls">
-              <label className="hex-hue-label">Spektrum warna<input aria-label="Geser untuk memilih warna" className="hex-hue-slider" type="range" min="0" max="359" value={hexToHue(themeSettings.customHex)} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:hslToHex(Number(e.target.value))}))}/><span className="hue-range-labels"><span>Hangat</span><span>Dingin</span><span>Segar</span></span></label>
-              <label className="hex-code-label">Kode HEX<input aria-label="Kode HEX" className="hex-input" value={themeSettings.customHex} maxLength={7} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:e.target.value}))} placeholder="#23694F"/></label>
+            <div className="hex-modal-preview"><span style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) ? themeSettings.customHex : "#23694f" }}/><div><small>Warna terpilih</small><strong>{themeSettings.customHex.toUpperCase()}</strong><small>Pratinjau aksen dan intensitas tema</small></div></div>
+            <p className="hex-modal-label">Warna rekomendasi</p>
+            <div className="hex-palette" aria-label="Palet warna cepat">{["#2563EB","#7C3AED","#DB2777","#E11D48","#EA580C","#CA8A04","#16A34A","#0D9488","#0891B2","#475569"].map((color)=><button key={color} type="button" aria-label={`Gunakan warna ${color}`} title={color} className={themeSettings.accent==="custom" && themeSettings.customHex.toLowerCase()===color.toLowerCase()?"hex-swatch selected":"hex-swatch"} style={{backgroundColor:color}} onClick={()=>{const next=hexToHsl(color);setHexDraft(next);setThemeSettings((old)=>({...old,accent:"custom",customHex:color}));}}/>)}</div>
+            <div className="hex-advanced-controls">
+              <div className="hex-slider-heading"><span>Rona warna</span><strong>{hexDraft.h}°</strong></div>
+              <input aria-label="Rona warna" className="hex-hue-slider" type="range" min="0" max="359" value={hexDraft.h} onChange={(e)=>{const next={...hexDraft,h:Number(e.target.value)};setHexDraft(next);setThemeSettings((old)=>({...old,accent:"custom",customHex:hslToHex(next.h,next.s,next.l)}));}}/>
+              <div className="hex-slider-heading"><span>Intensitas warna</span><strong>{hexDraft.s}%</strong></div>
+              <input aria-label="Intensitas warna" className="hex-saturation-slider" type="range" min="0" max="100" value={hexDraft.s} onChange={(e)=>{const next={...hexDraft,s:Number(e.target.value)};setHexDraft(next);setThemeSettings((old)=>({...old,accent:"custom",customHex:hslToHex(next.h,next.s,next.l)}));}}/>
+              <div className="hex-slider-heading"><span>Kecerahan</span><strong>{hexDraft.l}%</strong></div>
+              <input aria-label="Kecerahan warna" className="hex-lightness-slider" type="range" min="10" max="90" value={hexDraft.l} onChange={(e)=>{const next={...hexDraft,l:Number(e.target.value)};setHexDraft(next);setThemeSettings((old)=>({...old,accent:"custom",customHex:hslToHex(next.h,next.s,next.l)}));}}/>
+              <div className="hex-slider-heading"><span>Kontras tampilan</span><strong>{themeSettings.contrast}%</strong></div>
+              <input aria-label="Kontras tampilan" className="hex-contrast-slider" type="range" min="0" max="100" value={themeSettings.contrast} onChange={(e)=>setThemeSettings((old)=>({...old,contrast:Number(e.target.value)}))}/>
+              <div className="hue-range-labels"><span>Lembut</span><span>Tegas</span></div>
+              <div className="hex-modal-controls">
+                <label className="hex-code-label">Kode HEX<input aria-label="Kode HEX" className="hex-input" value={themeSettings.customHex} maxLength={7} onChange={(e)=>{const value=e.target.value;setThemeSettings((old)=>({...old,accent:"custom",customHex:value}));if(/^#[0-9a-fA-F]{6}$/.test(value))setHexDraft(hexToHsl(value));}} placeholder="#23694F"/></label>
+                <div className="hex-color-preview-chip"><span style={{background:themeSettings.customHex}}/><small>Warna aksen aktif</small></div>
+              </div>
             </div>
             {themeSettings.accent==="custom" && !/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) && <small className="hex-error">Gunakan format HEX 6 digit, misalnya #2563EB.</small>}
             <div className="hex-modal-actions"><button type="button" className="secondary-button" onClick={() => setShowHexModal(false)}>Batal</button><button type="button" className="primary-button" disabled={!/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex)} onClick={() => { setThemeSettings((old)=>({...old,accent:"custom"})); setShowHexModal(false); }}>Terapkan warna</button></div>
