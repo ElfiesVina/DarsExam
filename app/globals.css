@@ -910,3 +910,58 @@ html[data-theme="dark"] .adab-instruction{background:color-mix(in srgb,var(--gre
   .back-button{min-height:36px;padding:8px 12px}
   .question-navigation .primary-button,.question-navigation .secondary-button{min-height:38px;padding:9px 11px}
 }
+
+
+/* Final heading cleanup and permanently visible course CTA labels. */
+.course-detail-panel h1,
+.course-detail-panel h2,
+.course-detail-panel h3,
+.course-detail-section h2,
+.adab-model-item h3,
+.qiraah-model h3,
+.qiraah-subhead{
+  border:0 !important;
+  border-bottom:0 !important;
+  text-decoration:none !important;
+  box-shadow:none !important;
+  background-image:none !important;
+}
+.course-detail-panel h1::before,
+.course-detail-panel h1::after,
+.course-detail-panel h2::before,
+.course-detail-panel h2::after,
+.course-detail-panel h3::before,
+.course-detail-panel h3::after,
+.course-detail-section h2::before,
+.course-detail-section h2::after,
+.adab-model-item h3::before,
+.adab-model-item h3::after,
+.qiraah-model h3::before,
+.qiraah-model h3::after,
+.qiraah-subhead::before,
+.qiraah-subhead::after{
+  content:none !important;
+  display:none !important;
+  border:0 !important;
+  background:none !important;
+}
+.course-start-area a.primary-button,
+.course-start-area button.primary-button,
+.course-start-area .adab-link-button{
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  background:var(--green) !important;
+}
+.course-start-area a.primary-button:hover,
+.course-start-area button.primary-button:hover,
+.course-start-area .adab-link-button:hover{
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  background:var(--green-dark) !important;
+}
+.course-start-area .primary-button span{
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
