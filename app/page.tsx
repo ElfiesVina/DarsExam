@@ -312,8 +312,7 @@ export default function HomePage() {
           <section className="course-list-section">
             <div className="section-title course-list-heading"><div><p className="eyebrow">PROGRAM PEMBELAJARAN</p><h2>Materi kuliah</h2></div><span className="course-count">1 mata kuliah</span></div>
             <button type="button" className="course-card course-card-link" onClick={() => setTab("course")} aria-label="Lihat detail mata kuliah Al-Qur'an">
-              <span className="course-card-copy"><strong>Al-Qur’an</strong></span>
-              <span className="course-card-arrow" aria-hidden="true">↗</span>
+              <span className="course-card-copy"><strong>Al-Qur’an</strong><small className="course-card-level" dir="rtl">المستوى الرابع <span>·</span> Mustawa Rābi‘</small><span className="course-card-meta">15 Dars <i/> 50 Soal</span></span>
             </button>
           </section>
           <section className="info-grid"><article><span className="info-icon">◷</span><h3>50 soal berurutan</h3><p>Kerjakan soal satu per satu. Kamu dapat berpindah nomor dan mengubah jawaban sebelum dikumpulkan.</p></article><article><span className="info-icon">✓</span><h3>Nilai otomatis</h3><p>Setiap jawaban benar bernilai 2 poin. Hasil dan koreksi tersimpan di riwayat.</p></article></section>
