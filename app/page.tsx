@@ -86,6 +86,11 @@ export default function HomePage() {
     root.style.setProperty("--green", activeColor);
     root.style.setProperty("--green-dark", `color-mix(in srgb, ${activeColor} 76%, #000)`);
     root.style.setProperty("--pale", `color-mix(in srgb, ${activeColor} 9%, white)`);
+    // Latar halaman mengikuti warna aksen dengan campuran tipis agar tetap lembut.
+    const pageTint = themeSettings.mode === "dark"
+      ? `color-mix(in srgb, ${activeColor} 13%, #101512)`
+      : `color-mix(in srgb, ${activeColor} 7%, #ffffff)`;
+    root.style.setProperty("--paper", pageTint);
     root.dataset.theme = themeSettings.mode === "dark" ? "dark" : "light";
   }, [themeSettings]);
 
