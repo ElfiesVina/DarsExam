@@ -7,8 +7,8 @@ type Participant = { name: string; className: string; qism: string };
 type Answer = { questionId: string; selected: string; correct: boolean };
 type Attempt = { id: string; course: string; date: string; score: number; correct: number; answers: Answer[]; participant: Participant };
 type Tab = "home" | "exam" | "results" | "print" | "settings";
-type ThemeMode = "system" | "device" | "light" | "dark" | "custom";
-type AccentName = "green" | "blue" | "purple" | "rose" | "amber";
+type ThemeMode = "system" | "device" | "light" | "dark";
+type AccentName = "green" | "blue" | "purple" | "rose" | "amber" | "custom";
 type ThemeSettings = { mode: ThemeMode; accent: AccentName; customHex: string };
 const THEME_KEY = "latihansoal-theme";
 const ACCENTS: Record<AccentName, { label: string; color: string; dark: string; pale: string }> = {
@@ -67,11 +67,12 @@ export default function HomePage() {
   useEffect(() => {
     localStorage.setItem(THEME_KEY, JSON.stringify(themeSettings));
     const root = document.documentElement;
-    const accent = ACCENTS[themeSettings.accent] ?? ACCENTS.green;
+    const accent = ACCENTS[themeSettings.accent as Exclude<AccentName, "custom">] ?? ACCENTS.green;
     const custom = /^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) ? themeSettings.customHex : "#23694f";
-    root.style.setProperty("--green", themeSettings.mode === "custom" ? custom : accent.color);
-    root.style.setProperty("--green-dark", themeSettings.mode === "custom" ? `color-mix(in srgb, ${custom} 76%, #000)` : accent.dark);
-    root.style.setProperty("--pale", themeSettings.mode === "custom" ? `color-mix(in srgb, ${custom} 9%, white)` : accent.pale);
+    const activeColor = themeSettings.accent === "custom" ? custom : accent.color;
+    root.style.setProperty("--green", activeColor);
+    root.style.setProperty("--green-dark", themeSettings.accent === "custom" ? `color-mix(in srgb, ${custom} 76%, #000)` : accent.dark);
+    root.style.setProperty("--pale", themeSettings.accent === "custom" ? `color-mix(in srgb, ${custom} 9%, white)` : accent.pale);
     const applyDeviceTheme = () => {
       const dark = themeSettings.mode === "dark" || (themeSettings.mode === "device" && window.matchMedia("(prefers-color-scheme: dark)").matches);
       root.dataset.theme = dark ? "dark" : "light";
@@ -201,11 +202,11 @@ export default function HomePage() {
             </div>
           </div>
           <div className="settings-group"><div><h2>Warna aksen</h2><p>Pilih warna utama untuk tombol, ikon, dan penanda aktif.</p></div>
-            <div className="accent-list">{(Object.entries(ACCENTS) as [AccentName, typeof ACCENTS[AccentName]][]).map(([key,item])=><button key={key} className={themeSettings.accent===key && themeSettings.mode!=="custom"?"accent-choice selected":"accent-choice"} onClick={()=>setThemeSettings((old)=>({...old,accent:key,mode:old.mode==="custom"?"system":old.mode}))}><span style={{background:item.color}}/><small>{item.label}</small></button>)}</div>
+            <div className="accent-list">{(Object.entries(ACCENTS) as [AccentName, typeof ACCENTS[AccentName]][]).map(([key,item])=><button key={key} className={themeSettings.accent===key?"accent-choice selected":"accent-choice"} onClick={()=>setThemeSettings((old)=>({...old,accent:key}))}><span style={{background:item.color}}/><small>{item.label}</small></button>)}</div>
           </div>
           <div className="settings-group"><div><h2>Warna HEX khusus</h2><p>Masukkan kode warna sendiri atau gunakan pemilih warna.</p></div>
-            <div className="custom-color-row"><input aria-label="Pilih warna khusus" type="color" value={/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex)?themeSettings.customHex:"#23694f"} onChange={(e)=>setThemeSettings((old)=>({...old,mode:"custom",customHex:e.target.value}))}/><input aria-label="Kode HEX" className="hex-input" value={themeSettings.customHex} maxLength={7} onChange={(e)=>setThemeSettings((old)=>({...old,mode:"custom",customHex:e.target.value}))} placeholder="#23694F"/><button className="secondary-button" onClick={()=>setThemeSettings((old)=>({...old,mode:"custom",customHex:/^#[0-9a-fA-F]{6}$/.test(old.customHex)?old.customHex:"#23694f"}))}>Terapkan</button></div>
-            {themeSettings.mode==="custom" && !/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) && <small className="hex-error">Gunakan format HEX 6 digit, misalnya #2563EB.</small>}
+            <div className="custom-color-row"><input aria-label="Pilih warna khusus" type="color" value={/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex)?themeSettings.customHex:"#23694f"} onChange={(e)=>setThemeSettings((old)=>({...old,accent:"custom",customHex:e.target.value}))}/><input aria-label="Kode HEX" className="hex-input" value={themeSettings.customHex} maxLength={7} onChange={(e)=>setThemeSettings((old)=>({...old,mode:"custom",customHex:e.target.value}))} placeholder="#23694F"/><button className="secondary-button" onClick={()=>setThemeSettings((old)=>({...old,accent:"custom",customHex:/^#[0-9a-fA-F]{6}$/.test(old.customHex)?old.customHex:"#23694f"}))}>Terapkan</button></div>
+            {themeSettings.accent==="custom" && !/^#[0-9a-fA-F]{6}$/.test(themeSettings.customHex) && <small className="hex-error">Gunakan format HEX 6 digit, misalnya #2563EB.</small>}
           </div>
           <button className="text-button reset-theme" onClick={()=>setThemeSettings({mode:"system",accent:"green",customHex:"#23694f"})}>Kembalikan tema bawaan</button>
           <p className="settings-footnote">Pengaturan tema tersimpan otomatis di browser perangkat ini.</p>
