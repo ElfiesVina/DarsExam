@@ -6,7 +6,7 @@ import { questions, type Question } from "../lib/questions";
 type Participant = { name: string; className: string; qism: string };
 type Answer = { questionId: string; selected: string; correct: boolean };
 type Attempt = { id: string; course: string; date: string; score: number; correct: number; answers: Answer[]; participant: Participant };
-type Tab = "home" | "exam" | "results" | "print" | "settings";
+type Tab = "home" | "course" | "exam" | "results" | "print" | "settings";
 type ThemeMode = "system" | "device" | "light" | "dark";
 type AccentName = "green" | "blue" | "purple" | "rose" | "amber" | "custom";
 type ThemeSettings = { mode: ThemeMode; accent: AccentName; customHex: string };
@@ -29,6 +29,15 @@ function NavIcon({ name }: { name: "home" | "exam" | "results" | "print" | "sett
   </svg>;
 }
 
+
+const QUESTION_TYPES: { type: Question["type"]; label: string }[] = [
+  { type: "single-choice", label: "Pilihan ganda" },
+  { type: "word-form", label: "Bentuk kata" },
+  { type: "fill", label: "Isian" },
+  { type: "conjugation", label: "Konjugasi" },
+  { type: "true-false", label: "Benar / salah" },
+  { type: "fill-choice", label: "Isian pilihan" },
+];
 
 const PROFILE_KEY = "latihansoal-participant";
 const RESULTS_KEY = "latihansoal-results";
@@ -294,18 +303,55 @@ export default function HomePage() {
 
         {tab === "home" && <>
           <section className="welcome"><p className="eyebrow">RUANG BELAJAR DIGITAL</p><h1>Assalamu’alaikum,<br/><em>{participant.name.split(" ")[0]}.</em></h1><p className="muted">Siapkan diri, pahami materi, lalu uji pemahamanmu dengan tenang.</p></section>
-          <section className="course-card">
-            <div className="course-top"><span className="course-icon">ق</span><span className="course-label">MATA KULIAH PERTAMA</span><span className="course-status">50 SOAL TERSEDIA</span></div>
-            <h2>القرآن الكريم</h2><p className="course-subtitle">Al-Qur’an · المستوى الرابع</p>
-            <div className="course-stats"><div><strong>15</strong><span>Dars</span></div><div><strong>50</strong><span>Soal</span></div><div><strong>100</strong><span>Nilai maksimal</span></div></div>
-            <div className="course-progress"><span style={{width:"100%"}}/></div><p className="course-note">Materi Dars 1–15 · 2 poin untuk setiap jawaban benar.</p>
-            <button className="primary-button full" onClick={startExam}>Mulai ujian <span>→</span></button>
+          <section className="course-list-section">
+            <div className="section-title course-list-heading"><div><p className="eyebrow">PROGRAM PEMBELAJARAN</p><h2>Materi kuliah</h2></div><span className="course-count">1 mata kuliah</span></div>
+            <button type="button" className="course-card course-card-link" onClick={() => setTab("course")} aria-label="Lihat detail mata kuliah Al-Qur'an">
+              <span className="course-card-copy"><strong>القرآن الكريم</strong><small>Al-Qur’an</small></span>
+              <span className="course-card-arrow" aria-hidden="true">↗</span>
+            </button>
           </section>
           <section className="info-grid"><article><span className="info-icon">◷</span><h3>50 soal berurutan</h3><p>Kerjakan soal satu per satu. Kamu dapat berpindah nomor dan mengubah jawaban sebelum dikumpulkan.</p></article><article><span className="info-icon">✓</span><h3>Nilai otomatis</h3><p>Setiap jawaban benar bernilai 2 poin. Hasil dan koreksi tersimpan di riwayat.</p></article></section>
           <section className="recent-section"><div className="section-title"><div><p className="eyebrow">AKTIVITAS</p><h2>Latihan terakhir</h2></div><button className="text-button" onClick={() => setTab("results")}>Lihat semua →</button></div>
             {latestAttempt ? <button className="recent-item" onClick={() => openAttempt(latestAttempt)}><span className="recent-mark">ق</span><span><strong>{latestAttempt.course}</strong><small>{latestAttempt.date}</small></span><b>{latestAttempt.score}</b></button> : <p className="empty-state">Belum ada ujian yang diselesaikan.</p>}
           </section>
         </>}
+        
+        {tab === "course" && <section className="content-panel course-detail-panel">
+          <button type="button" className="back-button" onClick={() => setTab("home")}>← Kembali ke materi kuliah</button>
+          <div className="course-detail-hero">
+            <p className="eyebrow">DETAIL MATA KULIAH</p>
+            <h1>القرآن الكريم</h1>
+            <p className="muted">Al-Qur’an · المستوى الرابع</p>
+          </div>
+          <div className="course-detail-stats">
+            <div><strong>15</strong><span>Dars yang diuji</span></div>
+            <div><strong>{questions.length}</strong><span>Jumlah soal</span></div>
+            <div><strong>{totalPoints}</strong><span>Nilai maksimal</span></div>
+          </div>
+          <section className="course-detail-section">
+            <h2>Cakupan materi</h2>
+            <p className="muted">Ujian mencakup seluruh materi Dars 1 sampai Dars 15.</p>
+            <div className="dars-range"><span>Dars 1</span><div><i/></div><span>Dars 15</span></div>
+          </section>
+          <section className="course-detail-section">
+            <h2>Jenis soal</h2>
+            <p className="muted">Terdapat enam bentuk soal dalam latihan ini.</p>
+            <div className="question-type-grid">{QUESTION_TYPES.map(({type,label})=>{const count=questions.filter((question)=>question.type===type).length;return count>0?<div className="question-type-item" key={type}><span>{label}</span><strong>{count} soal</strong></div>:null;})}</div>
+          </section>
+          <section className="course-detail-section course-rules">
+            <h2>Ketentuan ujian</h2>
+            <ul>
+              <li>Setiap jawaban benar bernilai 2 poin.</li>
+              <li>Nilai maksimal yang dapat diperoleh adalah 100.</li>
+              <li>Jawaban dapat diubah selama ujian belum dikumpulkan.</li>
+              <li>Setelah selesai, nilai dan koreksi jawaban akan ditampilkan.</li>
+            </ul>
+          </section>
+          <div className="course-start-area">
+            <div><strong>Sudah siap mengerjakan?</strong><p>Pastikan kamu telah siap sebelum memulai ujian.</p></div>
+            <button type="button" className="primary-button full" onClick={startExam}>Mulai ujian <span>→</span></button>
+          </div>
+        </section>}
 
         {tab === "exam" && <section className="exam-panel">
           <div className="exam-heading"><div><p className="eyebrow">RUANG UJIAN · القرآن الكريم</p><h1>Ujian المستوى الرابع</h1><p className="muted">Pilih jawaban paling tepat. Jawaban dapat diubah sebelum ujian dikumpulkan.</p></div><button className="exit-exam" onClick={() => setTab("home")}>Keluar</button></div>
