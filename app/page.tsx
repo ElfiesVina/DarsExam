@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { questions, type Question } from "../lib/questions";
 import { FIQH_QUESTIONS, FIQH_LESSONS } from "../lib/fiqh-questions";
+import { ADAB_70_QUESTIONS } from "../lib/adab-70-questions";
 
 type Participant = { name: string; className: string; qism: string };
 type Answer = { questionId: string; selected: string; correct: boolean };
 type Attempt = { id: string; course: string; date: string; score: number; correct: number; answers: Answer[]; participant: Participant };
-type CourseAttempt = { id?: string; participant?: Participant | null; submittedAt?: string; status?: string; answers?: unknown; data?: unknown };
+type CourseAttempt = { id?: string; participant?: Participant | null; submittedAt?: string; status?: string; answers?: unknown; data?: unknown; variant?: string; score?: number; correct?: number; total?: number; packageTitle?: string };
 type Tab = "home" | "courses" | "exam" | "results" | "print" | "settings";
 type ThemeMode = "system" | "device" | "light" | "dark";
 type AccentName = "green" | "blue" | "purple" | "rose" | "amber" | "custom";
@@ -106,7 +107,7 @@ export default function HomePage() {
       const qiraahHistory = JSON.parse(localStorage.getItem("latihansoal-qiraah-attempts") || "[]");
       const fiqhHistory = JSON.parse(localStorage.getItem("latihansoal-fiqh-attempts") || "[]");
       const combined = [
-        ...(Array.isArray(adabHistory) ? adabHistory.map((record: CourseAttempt) => ({ course: "Adab", record, key: "adab" })) : []),
+        ...(Array.isArray(adabHistory) ? adabHistory.map((record: CourseAttempt) => ({ course: record.variant === "70-soal" ? "Adab · 70 Soal" : "Adab · Model Tertulis & Hafalan", record, key: "adab" })) : []),
         ...(Array.isArray(qiraahHistory) ? qiraahHistory.map((record: CourseAttempt) => ({ course: "Qirā’ah", record, key: "qiraah" })) : []),
         ...(Array.isArray(fiqhHistory) ? fiqhHistory.map((record: CourseAttempt) => ({ course: "Fiqih", record, key: "fiqh" })) : []),
       ].sort((a, b) => new Date(b.record.submittedAt || 0).getTime() - new Date(a.record.submittedAt || 0).getTime());
@@ -389,6 +390,23 @@ export default function HomePage() {
                       <small>إجابتك: {answer.selected || "لم تجب"} · الإجابة الصحيحة: {question.answer}</small>
                       <em>{question.explanation}</em><small className="reference-note">المصدر: صفحة {question.page}</small>
                     </div>
+                  </div>;
+                })}
+              </>;
+            })() : selectedCourseAttempt.key === "adab" && selectedCourseAttempt.record.variant === "70-soal" ? (() => {
+              const record = selectedCourseAttempt.record;
+              const answers = Array.isArray(record.answers) ? record.answers as {questionId:string;selected:string;correct:boolean}[] : [];
+              return <>
+                <div className="score-circle"><strong>{record.score ?? record.correct ?? 0}</strong><span>/{record.total ?? 70}</span></div>
+                <div className="adab-submitted-summary"><strong>{record.participant?.name || "Peserta"}</strong><span>{record.participant?.className || "Kelas tidak tersedia"} · {record.participant?.qism || "Qism tidak tersedia"}</span><span>{record.correct ?? 0} benar dari {record.total ?? 70} soal · {record.status || "Dinilai otomatis"}</span></div>
+                <button className="primary-button full no-print" onClick={() => window.print()}>Cetak hasil ujian Adab <span>↗</span></button>
+                <h3>Koreksi 70 soal</h3>
+                {answers.map((answer,index) => {
+                  const question = ADAB_70_QUESTIONS.find(item => item.id === answer.questionId);
+                  if (!question) return null;
+                  return <div className="review-row fiqh-review-row" key={answer.questionId}>
+                    <span className={answer.correct ? "review-check good" : "review-check bad"}>{answer.correct ? "✓" : "×"}</span>
+                    <div><strong>السؤال {index+1}</strong><p className="review-arabic" dir="rtl">{question.prompt}</p><small>إجابتك: {answer.selected || "لم تجب"} · الإجابة الصحيحة: {question.answer}</small></div>
                   </div>;
                 })}
               </>;
