@@ -1026,3 +1026,19 @@ html[data-theme="dark"] .adab-instruction{background:color-mix(in srgb,var(--gre
 .course-card-link::after{content:"";position:absolute;width:230px;height:230px;right:-35px;top:-95px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
 .adab-course-card,.qiraah-course-card{background:radial-gradient(circle at 88% 8%,#ffffff20 0 2px,transparent 3px),linear-gradient(118deg,var(--green),var(--green-dark))}
 @media(max-width:560px){.course-card-link{min-height:178px;padding:22px 24px;border-radius:22px}.course-card-copy>strong{font-size:34px}.course-card-level{font-size:14px}}
+
+
+/* Restore the original outlined course-title treatment; fill it only on interaction. */
+.course-card-copy>strong{
+  color:#fff;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1.15px rgba(255,255,255,.96);
+  text-decoration:none;
+  transition:-webkit-text-fill-color .2s ease,text-shadow .2s ease;
+}
+.course-card-link:hover .course-card-copy>strong,
+.course-card-link:focus-visible .course-card-copy>strong,
+.course-card-link:focus .course-card-copy>strong{
+  -webkit-text-fill-color:#fff;
+  text-shadow:0 1px 10px #ffffff20;
+}
