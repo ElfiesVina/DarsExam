@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { questions, type Question } from "../lib/questions";
 import { FIQH_QUESTIONS, FIQH_LESSONS } from "../lib/fiqh-questions";
@@ -8,7 +9,7 @@ type Participant = { name: string; className: string; qism: string };
 type Answer = { questionId: string; selected: string; correct: boolean };
 type Attempt = { id: string; course: string; date: string; score: number; correct: number; answers: Answer[]; participant: Participant };
 type CourseAttempt = { id?: string; participant?: Participant | null; submittedAt?: string; status?: string; answers?: unknown; data?: unknown };
-type Tab = "home" | "course" | "exam" | "results" | "print" | "settings";
+type Tab = "home" | "courses" | "course" | "exam" | "results" | "print" | "settings";
 type ThemeMode = "system" | "device" | "light" | "dark";
 type AccentName = "green" | "blue" | "purple" | "rose" | "amber" | "custom";
 type ThemeSettings = { mode: ThemeMode; accent: AccentName; customHex: string; contrast: number };
@@ -331,31 +332,36 @@ export default function HomePage() {
 
         {tab === "home" && <>
           <section className="welcome"><p className="eyebrow">RUANG BELAJAR DIGITAL</p><h1>Assalamu’alaikum,<br/><em>{participant.name.split(" ")[0]}.</em></h1><p className="muted">Siapkan diri, pahami materi, lalu uji pemahamanmu dengan tenang.</p></section>
-          <section className="course-list-section">
-            <div className="section-title course-list-heading"><div><p className="eyebrow">PROGRAM PEMBELAJARAN</p><h2>Materi kuliah</h2></div><span className="course-count">4 mata kuliah</span></div>
-            <div className="course-card-grid">
-              <button type="button" className="course-card course-card-link" onClick={() => setTab("course")} aria-label="Lihat detail mata kuliah Al-Qur'an">
-                <span className="course-card-copy"><strong>Al-Qur’an</strong><small className="course-card-level" dir="rtl">القرآن الكريم <span>·</span> المستوى الرابع</small><span className="course-card-meta">15 Dars <i/> 50 Soal</span></span>
-              </button>
-              <a className="course-card course-card-link adab-course-card" href="/adab" aria-label="Lihat detail mata kuliah Adab">
-                <span className="course-card-copy"><strong>Adab</strong><small className="course-card-level" dir="rtl">الأدب <span>·</span> المستوى الرابع</small><span className="course-card-meta">4 Model Soal <i/> Tertulis & Hafalan</span></span>
-              </a>
-              <a className="course-card course-card-link qiraah-course-card" href="/qiraah" aria-label="Lihat detail mata kuliah Qiraah">
-                <span className="course-card-copy"><strong>Qirā’ah</strong><small className="course-card-level" dir="rtl">القراءة <span>·</span> المستوى الرابع</small><span className="course-card-meta">4 Kelompok <i/> Pemahaman & Kosakata</span></span>
-              </a>
-              <a className="course-card course-card-link fiqh-course-card" href="/fiqh" aria-label="Lihat detail mata kuliah Fiqih">
-                <span className="course-card-copy"><strong>Fiqih</strong><small className="course-card-level" dir="rtl">الفقه <span>·</span> المستوى الرابع</small><span className="course-card-meta">15 Dars <i/> 50 Soal</span></span>
-              </a>
-            </div>
-          </section>
           <section className="info-grid"><article><span className="info-icon">◷</span><h3>50 soal berurutan</h3><p>Kerjakan soal satu per satu. Kamu dapat berpindah nomor dan mengubah jawaban sebelum dikumpulkan.</p></article><article><span className="info-icon">✓</span><h3>Nilai otomatis</h3><p>Setiap jawaban benar bernilai 2 poin. Hasil dan koreksi tersimpan di riwayat.</p></article></section>
           <section className="recent-section"><div className="section-title"><div><p className="eyebrow">AKTIVITAS</p><h2>Latihan terakhir</h2></div><button className="text-button" onClick={() => setTab("results")}>Lihat semua →</button></div>
             {latestAttempt ? <button className="recent-item" onClick={() => openAttempt(latestAttempt)}><span className="recent-mark">ق</span><span><strong>{latestAttempt.course}</strong><small>{latestAttempt.date}</small></span><b>{latestAttempt.score}</b></button> : <p className="empty-state">Belum ada ujian yang diselesaikan.</p>}
           </section>
         </>}
         
+
+        {tab === "courses" && <>
+          <section className="welcome courses-welcome"><p className="eyebrow">PROGRAM PEMBELAJARAN</p><h1>Pilih <em>materi ujian.</em></h1><p className="muted">Pilih mata kuliah untuk melihat cakupan materi dan memulai ujian.</p></section>
+          <section className="course-list-section">
+            <div className="section-title course-list-heading"><div><p className="eyebrow">PROGRAM PEMBELAJARAN</p><h2>Materi kuliah</h2></div><span className="course-count">4 mata kuliah</span></div>
+            <div className="course-card-grid">
+              <button type="button" className="course-card course-card-link" onClick={() => setTab("course")} aria-label="Lihat detail mata kuliah Al-Qur'an">
+                <span className="course-card-copy"><strong>Al-Qur’an</strong><small className="course-card-level" dir="rtl">القرآن الكريم <span>·</span> المستوى الرابع</small><span className="course-card-meta">15 Dars <i/> 50 Soal</span></span>
+              </button>
+              <Link className="course-card course-card-link adab-course-card" href="/adab" aria-label="Lihat detail mata kuliah Adab">
+                <span className="course-card-copy"><strong>Adab</strong><small className="course-card-level" dir="rtl">الأدب <span>·</span> المستوى الرابع</small><span className="course-card-meta">4 Model Soal <i/> Tertulis & Hafalan</span></span>
+              </Link>
+              <Link className="course-card course-card-link qiraah-course-card" href="/qiraah" aria-label="Lihat detail mata kuliah Qiraah">
+                <span className="course-card-copy"><strong>Qirā’ah</strong><small className="course-card-level" dir="rtl">القراءة <span>·</span> المستوى الرابع</small><span className="course-card-meta">4 Kelompok <i/> Pemahaman & Kosakata</span></span>
+              </Link>
+              <Link className="course-card course-card-link fiqh-course-card" href="/fiqh" aria-label="Lihat detail mata kuliah Fiqih">
+                <span className="course-card-copy"><strong>Fiqih</strong><small className="course-card-level" dir="rtl">الفقه <span>·</span> المستوى الرابع</small><span className="course-card-meta">15 Dars <i/> 50 Soal</span></span>
+              </Link>
+            </div>
+          </section>
+        </>}
+
         {tab === "course" && <section className="content-panel course-detail-panel">
-          <button type="button" className="back-button" onClick={() => setTab("home")}>← Kembali ke materi kuliah</button>
+          <button type="button" className="back-button" onClick={() => setTab("courses")}>← Kembali ke daftar ujian</button>
           <div className="course-detail-hero">
             <p className="eyebrow">DETAIL MATA KULIAH</p>
             <h1>القرآن الكريم</h1>
@@ -494,7 +500,7 @@ export default function HomePage() {
         </div>
       )}
       <nav className="bottom-nav" aria-label="Navigasi utama">
-        {([{id:"home",label:"Home"},{id:"exam",label:"Ujian"},{id:"results",label:"Hasil"},{id:"print",label:"Sertifikat"},{id:"settings",label:"Pengaturan"}] as {id:Exclude<Tab,"course">;label:string}[]).map((item)=><button key={item.id} className={tab===item.id?"nav-item active":"nav-item"} onClick={()=>{if(item.id==="exam") startExam(); else {setTab(item.id);if(item.id==="print")setSelectedAttempt(latestAttempt);}}}><span><NavIcon name={item.id}/></span><small>{item.label}</small></button>)}
+        {([{id:"home",label:"Home"},{id:"exam",label:"Ujian"},{id:"results",label:"Hasil"},{id:"print",label:"Sertifikat"},{id:"settings",label:"Pengaturan"}] as {id:Exclude<Tab,"course">;label:string}[]).map((item)=><button key={item.id} className={tab===item.id || (item.id==="exam" && tab==="courses")?"nav-item active":"nav-item"} onClick={()=>{if(item.id==="exam") setTab("courses"); else {setTab(item.id);if(item.id==="print")setSelectedAttempt(latestAttempt);}}}><span><NavIcon name={item.id}/></span><small>{item.label}</small></button>)}
       </nav>
 
       {showFinish && <div className="modal-backdrop"><div className="completion-modal"><span className="completion-icon">✓</span><p className="eyebrow">KONFIRMASI</p><h2>Kumpulkan ujian?</h2><p>{answeredCount} dari 50 soal sudah dijawab. Soal yang belum dijawab akan dihitung salah.</p><button className="primary-button full" onClick={submitExam}>Ya, kumpulkan ujian</button><button className="secondary-button full" onClick={()=>setShowFinish(false)}>Kembali mengerjakan</button></div></div>}
