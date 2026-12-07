@@ -9,7 +9,7 @@ type Participant = { name: string; className: string; qism: string };
 type Answer = { questionId: string; selected: string; correct: boolean };
 type Attempt = { id: string; course: string; date: string; score: number; correct: number; answers: Answer[]; participant: Participant };
 type CourseAttempt = { id?: string; participant?: Participant | null; submittedAt?: string; status?: string; answers?: unknown; data?: unknown };
-type Tab = "home" | "courses" | "course" | "exam" | "results" | "print" | "settings";
+type Tab = "home" | "courses" | "exam" | "results" | "print" | "settings";
 type ThemeMode = "system" | "device" | "light" | "dark";
 type AccentName = "green" | "blue" | "purple" | "rose" | "amber" | "custom";
 type ThemeSettings = { mode: ThemeMode; accent: AccentName; customHex: string; contrast: number };
@@ -100,6 +100,7 @@ export default function HomePage() {
       const requestedTab = new URLSearchParams(window.location.search).get("tab");
       if (requestedTab === "results") setTab("results");
       else if (requestedTab === "exam") setTab("courses");
+      else if (requestedTab === "take") { setAnswers({}); setActiveQuestion(0); setShowFinish(false); setTab("exam"); }
       if (history) setAttempts(JSON.parse(history));
       const adabHistory = JSON.parse(localStorage.getItem("latihansoal-adab-attempts") || "[]");
       const qiraahHistory = JSON.parse(localStorage.getItem("latihansoal-qiraah-attempts") || "[]");
@@ -181,7 +182,6 @@ export default function HomePage() {
   const currentQuestion = questions[activeQuestion];
   const answeredCount = Object.values(answers).filter(Boolean).length;
   const latestAttempt = attempts[0] ?? null;
-  const totalPoints = 100;
 
   function saveParticipant() {
     if (!participant.name.trim() || !participant.className.trim() || !participant.qism.trim()) return;
@@ -189,13 +189,6 @@ export default function HomePage() {
     setRegistered(true);
   }
 
-  function startExam() {
-    setAnswers({});
-    setActiveQuestion(0);
-    setSelectedAttempt(null);
-    setShowFinish(false);
-    setTab("exam");
-  }
 
   function setAnswer(questionId: string, value: string) {
     setAnswers((previous) => ({ ...previous, [questionId]: value }));
@@ -346,9 +339,9 @@ export default function HomePage() {
           <section className="course-list-section">
             <div className="section-title course-list-heading"><div><p className="eyebrow">PROGRAM PEMBELAJARAN</p><h2>Materi kuliah</h2></div><span className="course-count">4 mata kuliah</span></div>
             <div className="course-card-grid">
-              <button type="button" className="course-card course-card-link" onClick={() => setTab("course")} aria-label="Lihat detail mata kuliah Al-Qur'an">
+              <Link className="course-card course-card-link" href="/quran" aria-label="Lihat detail mata kuliah Al-Qur'an">
                 <span className="course-card-copy"><strong>Al-Qur’an</strong><small className="course-card-level" dir="rtl">القرآن الكريم <span>·</span> المستوى الرابع</small><span className="course-card-meta">15 Dars <i/> 50 Soal</span></span>
-              </button>
+              </Link>
               <Link className="course-card course-card-link adab-course-card" href="/adab" aria-label="Lihat detail mata kuliah Adab">
                 <span className="course-card-copy"><strong>Adab</strong><small className="course-card-level" dir="rtl">الأدب <span>·</span> المستوى الرابع</small><span className="course-card-meta">4 Model Soal <i/> Tertulis & Hafalan</span></span>
               </Link>
@@ -362,42 +355,7 @@ export default function HomePage() {
           </section>
         </>}
 
-        {tab === "course" && <section className="content-panel course-detail-panel">
-          <button type="button" className="back-button" onClick={() => setTab("courses")}>← Kembali ke daftar ujian</button>
-          <div className="course-detail-hero">
-            <p className="eyebrow">DETAIL MATA KULIAH</p>
-            <h1>القرآن الكريم</h1>
-            <p className="muted">Al-Qur’an · المستوى الرابع</p>
-          </div>
-          <div className="course-detail-stats">
-            <div><strong>15</strong><span>Dars yang diuji</span></div>
-            <div><strong>{questions.length}</strong><span>Jumlah soal</span></div>
-            <div><strong>{totalPoints}</strong><span>Nilai maksimal</span></div>
-          </div>
-          <section className="course-detail-section">
-            <h2>Cakupan materi</h2>
-            <p className="muted">Ujian mencakup seluruh materi Dars 1 sampai Dars 15.</p>
-            <div className="dars-range"><span>Dars 1</span><div><i/></div><span>Dars 15</span></div>
-          </section>
-          <section className="course-detail-section">
-            <h2>Jenis soal</h2>
-            <p className="muted">Terdapat enam bentuk soal dalam latihan ini.</p>
-            <div className="question-type-grid">{QUESTION_TYPES.map(({type,label})=>{const count=questions.filter((question)=>question.type===type).length;return count>0?<div className="question-type-item" key={type}><span>{label}</span><strong>{count} soal</strong></div>:null;})}</div>
-          </section>
-          <section className="course-detail-section course-rules">
-            <h2>Ketentuan ujian</h2>
-            <ul>
-              <li>Setiap jawaban benar bernilai 2 poin.</li>
-              <li>Nilai maksimal yang dapat diperoleh adalah 100.</li>
-              <li>Jawaban dapat diubah selama ujian belum dikumpulkan.</li>
-              <li>Setelah selesai, nilai dan koreksi jawaban akan ditampilkan.</li>
-            </ul>
-          </section>
-          <div className="course-start-area">
-            <div><strong>Sudah siap mengerjakan?</strong><p>Pastikan kamu telah siap sebelum memulai ujian.</p></div>
-            <button type="button" className="primary-button full" onClick={startExam}>Mulai ujian <span>→</span></button>
-          </div>
-        </section>}
+
 
         {tab === "exam" && <section className="exam-panel">
           <div className="exam-heading"><div><p className="eyebrow">RUANG UJIAN · القرآن الكريم</p><h1>Ujian المستوى الرابع</h1><p className="muted">Pilih jawaban paling tepat. Jawaban dapat diubah sebelum ujian dikumpulkan.</p></div><button className="exit-exam" onClick={() => setTab("home")}>Keluar</button></div>
