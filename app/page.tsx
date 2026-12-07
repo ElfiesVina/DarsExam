@@ -257,6 +257,14 @@ export default function HomePage() {
     );
   }
 
+  if (!themeReady) {
+    return (
+      <main className="app-boot-screen" aria-busy="true" aria-label="Memuat LatihanSoal">
+        <span className="app-boot-mark">ل</span>
+      </main>
+    );
+  }
+
   if (!registered) {
     return (
       <main className="entry-screen">
@@ -327,7 +335,7 @@ export default function HomePage() {
             <div className="section-title course-list-heading"><div><p className="eyebrow">PROGRAM PEMBELAJARAN</p><h2>Materi kuliah</h2></div><span className="course-count">4 mata kuliah</span></div>
             <div className="course-card-grid">
               <button type="button" className="course-card course-card-link" onClick={() => setTab("course")} aria-label="Lihat detail mata kuliah Al-Qur'an">
-                <span className="course-card-copy"><strong>Al-Qur’an</strong><small className="course-card-level" dir="rtl">المستوى الرابع <span>·</span> Mustawa Rābi‘</small><span className="course-card-meta">15 Dars <i/> 50 Soal</span></span>
+                <span className="course-card-copy"><strong>Al-Qur’an</strong><small className="course-card-level" dir="rtl">القرآن الكريم <span>·</span> المستوى الرابع</small><span className="course-card-meta">15 Dars <i/> 50 Soal</span></span>
               </button>
               <a className="course-card course-card-link adab-course-card" href="/adab" aria-label="Lihat detail mata kuliah Adab">
                 <span className="course-card-copy"><strong>Adab</strong><small className="course-card-level" dir="rtl">الأدب <span>·</span> المستوى الرابع</small><span className="course-card-meta">4 Model Soal <i/> Tertulis & Hafalan</span></span>
