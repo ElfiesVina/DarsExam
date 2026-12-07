@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { questions, type Question } from "../lib/questions";
+import { FIQH_QUESTIONS, FIQH_LESSONS } from "../lib/fiqh-questions";
 
 type Participant = { name: string; className: string; qism: string };
 type Answer = { questionId: string; selected: string; correct: boolean };
@@ -99,9 +100,11 @@ export default function HomePage() {
       if (history) setAttempts(JSON.parse(history));
       const adabHistory = JSON.parse(localStorage.getItem("latihansoal-adab-attempts") || "[]");
       const qiraahHistory = JSON.parse(localStorage.getItem("latihansoal-qiraah-attempts") || "[]");
+      const fiqhHistory = JSON.parse(localStorage.getItem("latihansoal-fiqh-attempts") || "[]");
       const combined = [
         ...(Array.isArray(adabHistory) ? adabHistory.map((record: CourseAttempt) => ({ course: "Adab", record, key: "adab" })) : []),
         ...(Array.isArray(qiraahHistory) ? qiraahHistory.map((record: CourseAttempt) => ({ course: "Qirā’ah", record, key: "qiraah" })) : []),
+        ...(Array.isArray(fiqhHistory) ? fiqhHistory.map((record: CourseAttempt) => ({ course: "Fiqih", record, key: "fiqh" })) : []),
       ].sort((a, b) => new Date(b.record.submittedAt || 0).getTime() - new Date(a.record.submittedAt || 0).getTime());
       setCourseAttempts(combined);
     } catch { /* corrupted local data is ignored safely */ }
@@ -321,7 +324,7 @@ export default function HomePage() {
         {tab === "home" && <>
           <section className="welcome"><p className="eyebrow">RUANG BELAJAR DIGITAL</p><h1>Assalamu’alaikum,<br/><em>{participant.name.split(" ")[0]}.</em></h1><p className="muted">Siapkan diri, pahami materi, lalu uji pemahamanmu dengan tenang.</p></section>
           <section className="course-list-section">
-            <div className="section-title course-list-heading"><div><p className="eyebrow">PROGRAM PEMBELAJARAN</p><h2>Materi kuliah</h2></div><span className="course-count">3 mata kuliah</span></div>
+            <div className="section-title course-list-heading"><div><p className="eyebrow">PROGRAM PEMBELAJARAN</p><h2>Materi kuliah</h2></div><span className="course-count">4 mata kuliah</span></div>
             <div className="course-card-grid">
               <button type="button" className="course-card course-card-link" onClick={() => setTab("course")} aria-label="Lihat detail mata kuliah Al-Qur'an">
                 <span className="course-card-copy"><strong>Al-Qur’an</strong><small className="course-card-level" dir="rtl">المستوى الرابع <span>·</span> Mustawa Rābi‘</small><span className="course-card-meta">15 Dars <i/> 50 Soal</span></span>
@@ -331,6 +334,9 @@ export default function HomePage() {
               </a>
               <a className="course-card course-card-link qiraah-course-card" href="/qiraah" aria-label="Lihat detail mata kuliah Qiraah">
                 <span className="course-card-copy"><strong>Qirā’ah</strong><small className="course-card-level" dir="rtl">القراءة <span>·</span> المستوى الرابع</small><span className="course-card-meta">4 Kelompok <i/> Pemahaman & Kosakata</span></span>
+              </a>
+              <a className="course-card course-card-link fiqh-course-card" href="/fiqh" aria-label="Lihat detail mata kuliah Fiqih">
+                <span className="course-card-copy"><strong>Fiqih</strong><small className="course-card-level" dir="rtl">الفقه <span>·</span> المستوى الرابع</small><span className="course-card-meta">15 Dars <i/> 50 Soal</span></span>
               </a>
             </div>
           </section>
@@ -391,9 +397,32 @@ export default function HomePage() {
             <button className="back-button" onClick={() => setSelectedCourseAttempt(null)}>← Kembali ke riwayat</button>
             <h2>Ujian {selectedCourseAttempt.course}</h2>
             <p className="muted">{selectedCourseAttempt.record.submittedAt ? new Date(selectedCourseAttempt.record.submittedAt).toLocaleString("id-ID") : "Tanggal tidak tersedia"}</p>
-            <div className="adab-submitted-summary"><strong>{selectedCourseAttempt.record.participant?.name || "Peserta"}</strong><span>Status: {selectedCourseAttempt.record.status || "Jawaban tersimpan"}</span><span>Penilaian uraian dilakukan secara manual</span></div>
-            <h3>Jawaban yang dikumpulkan</h3>
-            <pre className="course-answer-review">{JSON.stringify(selectedCourseAttempt.record.answers ?? selectedCourseAttempt.record.data ?? {}, null, 2)}</pre>
+            {selectedCourseAttempt.key === "fiqh" ? (() => {
+              const record = selectedCourseAttempt.record as CourseAttempt & { score?: number; correct?: number; total?: number; answers?: { questionId: string; selected: string; correct: boolean }[] };
+              const total = record.total || FIQH_QUESTIONS.length;
+              return <>
+                <div className="score-circle"><strong>{record.score ?? 0}</strong><span>/100</span></div>
+                <div className="adab-submitted-summary"><strong>{record.participant?.name || "Peserta"}</strong><span>{record.participant?.className || "Kelas tidak tersedia"} · {record.participant?.qism || "Qism tidak tersedia"}</span><span>{record.correct ?? 0} benar dari {total} soal · {record.status || "Dinilai otomatis"}</span></div>
+                <button className="primary-button full no-print" onClick={() => window.print()}>Cetak hasil ujian Fiqih <span>↗</span></button>
+                <h3>Rekap jawaban dan koreksi</h3>
+                {(record.answers || []).map((answer, index) => {
+                  const question = FIQH_QUESTIONS.find(item => item.id === answer.questionId);
+                  if (!question) return null;
+                  return <div className="review-row fiqh-review-row" key={answer.questionId}>
+                    <span className={answer.correct ? "review-check good" : "review-check bad"}>{answer.correct ? "✓" : "×"}</span>
+                    <div><strong>السؤال {index + 1} · الدرس {question.lesson} · {FIQH_LESSONS[question.lesson]}</strong>
+                      <p className="review-arabic" dir="rtl">{question.prompt}</p>
+                      <small>إجابتك: {answer.selected || "لم تجب"} · الإجابة الصحيحة: {question.answer}</small>
+                      <em>{question.explanation}</em><small className="reference-note">المصدر: صفحة {question.page}</small>
+                    </div>
+                  </div>;
+                })}
+              </>;
+            })() : <>
+              <div className="adab-submitted-summary"><strong>{selectedCourseAttempt.record.participant?.name || "Peserta"}</strong><span>Status: {selectedCourseAttempt.record.status || "Jawaban tersimpan"}</span><span>Penilaian uraian dilakukan secara manual</span></div>
+              <h3>Jawaban yang dikumpulkan</h3>
+              <pre className="course-answer-review">{JSON.stringify(selectedCourseAttempt.record.answers ?? selectedCourseAttempt.record.data ?? {}, null, 2)}</pre>
+            </>}
           </div> : selectedAttempt ? <div className="result-detail">
             <button className="back-button" onClick={() => setSelectedAttempt(null)}>← Kembali ke riwayat</button>
             <div className="score-circle"><strong>{selectedAttempt.score}</strong><span>/100</span></div><h2>{selectedAttempt.course}</h2><p className="muted">{selectedAttempt.date}</p>
