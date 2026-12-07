@@ -34,7 +34,7 @@ export default function AdabCoursePage() {
       </header>
       <div className="page-content">
         <section className="content-panel course-detail-panel">
-          <Link className="back-button adab-back-link" href="/">← Kembali ke materi kuliah</Link>
+          <Link className="back-button adab-back-link" href="/?tab=exam">← Kembali ke daftar ujian</Link>
           <div className="course-detail-hero adab-course-hero">
             <p className="eyebrow">DETAIL MATA KULIAH</p>
             <h1>الأدب</h1>
