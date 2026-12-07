@@ -965,3 +965,45 @@ html[data-theme="dark"] .adab-instruction{background:color-mix(in srgb,var(--gre
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
 }
+
+/* Fiqh course, exam, results and print report */
+.fiqh-course-card{background:radial-gradient(circle at 88% 8%,#ffffff20 0 2px,transparent 3px),linear-gradient(118deg,#526c55,#304b39);border-color:#66866b;box-shadow:0 14px 32px #304b3928}
+.fiqh-course-card:hover{box-shadow:0 20px 40px #304b3940}
+.fiqh-course-hero{background:linear-gradient(135deg,#eaf1e9,#fff)}
+.fiqh-course-hero h1{font:700 40px/1.4 Amiri,serif;color:var(--green)}
+.fiqh-course-tag{display:inline-flex;margin-top:14px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--green) 30%,var(--line));border-radius:20px;color:var(--green);background:var(--pale);font-size:9px;font-weight:800;letter-spacing:.6px}
+.fiqh-lesson-list{display:grid;gap:7px;margin-top:15px}
+.fiqh-lesson-item{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-raised,#fff)}
+.fiqh-lesson-item>span{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--pale);color:var(--green);font-size:10px;font-weight:800}
+.fiqh-lesson-item strong{font:700 17px Amiri,serif;text-align:right}
+.fiqh-lesson-item b{font-size:10px;color:var(--muted);white-space:nowrap}
+.fiqh-exam-panel{display:grid;gap:14px}
+.fiqh-question-card{min-height:300px}
+.fiqh-question-card .arabic-question{color:var(--ink);font-family:Amiri,serif}
+.fiqh-question-card .answer-option{background:var(--surface-raised,#fff);color:var(--ink);font-family:Amiri,serif;font-size:18px;line-height:1.8}
+.fiqh-question-card .answer-option.chosen{background:var(--pale);border-color:var(--green)}
+.fiqh-question-reference{margin:16px 0 0;color:var(--muted);font-size:10px;text-align:right}
+.fiqh-question-jump{margin-top:4px}
+.fiqh-question-jump>div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.fiqh-question-jump .jump{min-width:0;min-height:34px;border:1px solid var(--line);border-radius:8px;background:var(--surface-raised,#fff);color:var(--muted);font-size:10px}
+.fiqh-question-jump .jump.answered{background:var(--pale);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green);font-weight:800}
+.fiqh-question-jump .jump.active{background:var(--green);border-color:var(--green);color:#fff}
+.fiqh-finish-actions{justify-content:center;margin-top:18px}
+.fiqh-finish-actions .primary-button,.fiqh-finish-actions .secondary-button{min-height:42px}
+.fiqh-review-row{break-inside:avoid;page-break-inside:avoid}
+.fiqh-review-row .review-arabic{font:700 19px/1.8 Amiri,serif;color:var(--ink);text-align:right}
+.fiqh-review-row em{display:block;margin-top:7px;color:var(--muted);font-size:11px;line-height:1.8;font-style:normal}
+.fiqh-review-row .reference-note{display:block;margin-top:5px}
+@media(max-width:560px){.fiqh-lesson-item{grid-template-columns:30px minmax(0,1fr) auto;padding:9px}.fiqh-lesson-item strong{font-size:15px}.fiqh-question-jump>div{grid-template-columns:repeat(5,minmax(0,1fr))}.fiqh-question-card .arabic-question{font-size:24px}}
+@media print{
+  body{background:#fff!important;color:#111!important}
+  .topbar,.bottom-nav,.no-print,.back-button{display:none!important}
+  .app-shell{padding:0!important}
+  .page-content{width:100%!important;padding:0!important}
+  .content-panel{border:0!important;box-shadow:none!important;padding:0!important}
+  .result-detail{text-align:left!important}
+  .fiqh-review-row{border-bottom:1px solid #ccc!important;padding:9px 0!important}
+  .fiqh-review-row em,.fiqh-review-row small,.fiqh-review-row strong,.fiqh-review-row p{color:#111!important}
+  .fiqh-review-row .review-check{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .score-circle{border-color:#ddd!important}
+}
