@@ -986,3 +986,43 @@ html[data-theme="dark"] .adab-instruction{background:color-mix(in srgb,var(--gre
 /* Stable first paint while the participant profile and theme are restored. */
 .app-boot-screen{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:var(--paper);color:var(--green)}
 .app-boot-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--green);color:#fff;font:700 30px/1 Amiri,serif;box-shadow:0 8px 24px color-mix(in srgb,var(--green) 18%,transparent)}
+
+
+/* Course cards: remove the browser's inherited anchor underline without changing the active-line indicator. */
+.course-card-link,
+.course-card-link:link,
+.course-card-link:visited,
+.course-card-link:hover,
+.course-card-link:active{
+  text-decoration:none !important;
+}
+.course-card-link .course-card-copy,
+.course-card-link .course-card-copy strong,
+.course-card-link .course-card-copy small,
+.course-card-link .course-card-copy .course-card-meta{
+  text-decoration:none !important;
+}
+
+/* Fiqh banner follows the user's active accent and theme like the other subjects. */
+.fiqh-course-card{
+  background:radial-gradient(circle at 88% 8%,#ffffff20 0 2px,transparent 3px),linear-gradient(118deg,var(--green),var(--green-dark));
+  border-color:color-mix(in srgb,var(--green) 55%,white);
+  box-shadow:0 14px 32px color-mix(in srgb,var(--green) 20%,transparent);
+}
+.fiqh-course-card:hover{box-shadow:0 20px 40px color-mix(in srgb,var(--green) 28%,transparent)}
+.fiqh-course-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--green) 11%,var(--surface-raised)),var(--surface))}
+
+/* Better mobile spacing for the relocated exam catalogue. */
+.courses-welcome{padding-bottom:16px}
+.course-list-section{margin:0 0 26px}
+.course-list-heading{margin-bottom:14px}
+.course-card-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.course-card-link{display:flex;min-height:190px;align-items:flex-end;position:relative;overflow:hidden;padding:26px 28px;border:1px solid color-mix(in srgb,var(--green) 38%,white);border-radius:24px;color:#fff}
+.course-card-copy{display:grid;gap:12px;position:relative;z-index:1}
+.course-card-copy>strong{font:700 clamp(30px,6vw,40px)/1.2 Amiri,serif;color:#fff}
+.course-card-level{font:600 16px Amiri,serif;color:#fff}
+.course-card-meta{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:8px 12px;border:1px solid #ffffff45;border-radius:24px;color:#fff;font-size:11px;font-weight:600}
+.course-card-meta i{width:4px;height:4px;border-radius:50%;background:#fff}
+.course-card-link::after{content:"";position:absolute;width:230px;height:230px;right:-35px;top:-95px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
+.adab-course-card,.qiraah-course-card{background:radial-gradient(circle at 88% 8%,#ffffff20 0 2px,transparent 3px),linear-gradient(118deg,var(--green),var(--green-dark))}
+@media(max-width:560px){.course-card-link{min-height:178px;padding:22px 24px;border-radius:22px}.course-card-copy>strong{font-size:34px}.course-card-level{font-size:14px}}
