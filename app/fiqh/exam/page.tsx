@@ -17,6 +17,7 @@ function shuffledOptions(question: FiqhQuestion) {
 
 export default function FiqhExamPage() {
   const [participant, setParticipant] = useState<Participant | null>(null);
+  const [ready, setReady] = useState(false);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [index, setIndex] = useState(0);
   const [options, setOptions] = useState<Record<string, { text: string; correct: boolean }[]>>({});
@@ -36,15 +37,16 @@ export default function FiqhExamPage() {
       }
     } catch { /* ignore invalid local data */ }
     setOptions(Object.fromEntries(FIQH_QUESTIONS.map(q => [q.id, shuffledOptions(q)])));
+    setReady(true);
   }, []);
 
   useEffect(() => {
-    if (submitted) return;
+    if (!ready || submitted) return;
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify({ answers, index }));
       setSavedAt(new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }));
     } catch { /* storage may be unavailable */ }
-  }, [answers, index, submitted]);
+  }, [answers, index, submitted, ready]);
 
   const current = FIQH_QUESTIONS[index];
   const answeredCount = useMemo(() => Object.values(answers).filter(Boolean).length, [answers]);
