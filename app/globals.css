@@ -286,7 +286,7 @@ html[data-theme="dark"] .theme-toggle:hover{color:var(--green);background:var(--
   width:min(100%,440px);max-height:min(88vh,720px);overflow-y:auto;
   padding:clamp(20px,5vw,28px);border:1px solid var(--line);
   border-radius:20px;background:var(--surface);color:var(--ink);
-  box-shadow:0 24px 80px #0003;animation:soft-enter 220ms ease-out both;
+  box-shadow:0 24px 80px #0003;
 }
 .hex-modal-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
 .hex-modal-heading .eyebrow{margin:0 0 7px}
