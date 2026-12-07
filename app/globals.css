@@ -231,25 +231,10 @@ html[data-theme="dark"] .review-row em,
 html[data-theme="dark"] .entry-form label{color:var(--ink)}
 html[data-theme="dark"] .review-row small{color:var(--muted)}
 
-/* Smooth, restrained motion across controls, surfaces, and page sections. */
+/* Smooth color changes without staggered entrance animations or delayed content. */
 *,*::before,*::after{
-  transition-property:background-color,color,border-color,box-shadow,opacity,transform,filter;
-  transition-duration:220ms;
-  transition-timing-function:cubic-bezier(.2,.7,.2,1);
+  transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,fill .18s ease,stroke .18s ease;
 }
-@keyframes soft-enter{
-  from{opacity:0;transform:translateY(9px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.page-content>*,
-.entry-card,
-.entry-decoration,
-.completion-modal{
-  animation:soft-enter 420ms cubic-bezier(.2,.7,.2,1) both;
-}
-.page-content>*:nth-child(2){animation-delay:35ms}
-.page-content>*:nth-child(3){animation-delay:65ms}
-.page-content>*:nth-child(4){animation-delay:95ms}
 .answer-option:hover:not(:disabled),
 .theme-mode:hover:not(:disabled),
 .accent-choice:hover:not(:disabled),
@@ -843,24 +828,13 @@ html[data-theme="dark"] .adab-poem-option.chosen{background:color-mix(in srgb,va
 html[data-theme="dark"] .adab-instruction{background:color-mix(in srgb,var(--green) 13%,var(--surface))}
 
 
-/* Consistent subject banners: outlined titles become solid on interaction. */
+/* Subject banner titles use one solid, consistent text treatment. */
 .course-card-copy>strong,
 .course-card h2{
-  color:transparent;
-  -webkit-text-fill-color:transparent;
-  -webkit-text-stroke:1.15px #fff;
-  paint-order:stroke fill;
-  transition:color .18s ease,-webkit-text-fill-color .18s ease,-webkit-text-stroke-width .18s ease;
-}
-.course-card-link:hover .course-card-copy>strong,
-.course-card-link:focus-visible .course-card-copy>strong,
-.course-card-link:focus .course-card-copy>strong,
-.course-card-link:active .course-card-copy>strong,
-.course-card:hover h2,
-.course-card:focus-within h2{
   color:#fff;
   -webkit-text-fill-color:#fff;
-  -webkit-text-stroke-width:0;
+  -webkit-text-stroke:0;
+  text-decoration:none;
 }
 /* Section titles stay clean: no divider line attached to headings. */
 .course-detail-section{border-top:0;padding-top:18px}
@@ -1007,3 +981,8 @@ html[data-theme="dark"] .adab-instruction{background:color-mix(in srgb,var(--gre
   .fiqh-review-row .review-check{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .score-circle{border-color:#ddd!important}
 }
+
+
+/* Stable first paint while the participant profile and theme are restored. */
+.app-boot-screen{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:var(--paper);color:var(--green)}
+.app-boot-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--green);color:#fff;font:700 30px/1 Amiri,serif;box-shadow:0 8px 24px color-mix(in srgb,var(--green) 18%,transparent)}
