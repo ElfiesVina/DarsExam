@@ -1070,3 +1070,59 @@ html[data-theme="dark"] .adab-instruction{background:color-mix(in srgb,var(--gre
   .fiqh-finish-actions{grid-template-columns:1fr;gap:9px}
   .fiqh-finish-actions .primary-button,.fiqh-finish-actions .secondary-button{min-height:46px}
 }
+
+
+/* Adab package selector: two independent routes, themed by the active accent. */
+.adab-package-picker{display:grid;gap:18px}
+.adab-package-intro h2{margin:0 0 6px;font-size:20px}
+.adab-package-intro p{margin:0}
+.adab-package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.adab-package-card{position:relative;display:flex;min-height:245px;flex-direction:column;justify-content:space-between;gap:22px;overflow:hidden;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface-raised);color:var(--ink);text-decoration:none;transition:border-color .18s,background .18s,transform .18s}
+.adab-package-card:hover{transform:translateY(-2px);border-color:var(--green);background:var(--pale)}
+.adab-package-number{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--pale);color:var(--green);font-size:12px;font-weight:800}
+.adab-package-card .eyebrow{margin:0 0 8px;color:var(--green)}
+.adab-package-card h2{margin:0 0 6px;font:700 25px/1.55 Amiri,serif;color:var(--ink)}
+.adab-package-card h3{margin:0 0 8px;font-size:16px}
+.adab-package-card p:not(.eyebrow){margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.adab-package-meta{display:flex;align-items:center;justify-content:space-between;padding-top:13px;border-top:1px solid var(--line);color:var(--green);font-size:11px;font-weight:800}
+.adab-package-meta b{font-size:18px}
+.adab-package-new{background:linear-gradient(145deg,var(--pale),var(--surface-raised))}
+.adab-70-detail .course-detail-section ul{padding-inline-start:22px;color:var(--muted);line-height:2}
+.adab-70-exam{display:grid;gap:16px}
+.adab-70-question-card{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface-raised)}
+.adab-70-question-card .question-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}
+.adab-70-question-card h2{margin:20px 0;font:700 25px/1.9 Amiri,serif;color:var(--ink);text-align:right}
+.adab-70-options{display:grid;gap:10px}
+.adab-70-option{display:grid;grid-template-columns:34px minmax(0,1fr) 24px;gap:10px;align-items:center;width:100%;min-height:54px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:right}
+.adab-70-option>span{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--surface-soft);color:var(--green);font:700 16px Amiri,serif}
+.adab-70-option strong{font:600 17px/1.7 Amiri,serif}
+.adab-70-option i{color:var(--green);font-style:normal;font-weight:900}
+.adab-70-option.chosen{border-color:var(--green);background:var(--pale)}
+.adab-70-controls{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.adab-70-controls>span{text-align:center;color:var(--muted);font-size:12px;font-weight:800}
+.adab-70-controls button{min-height:44px}
+.adab-70-jump{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface-raised)}
+.adab-70-jump .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.adab-70-jump h2{margin:0;font-size:15px}
+.adab-70-jump small{color:var(--muted);font-size:10px}
+.adab-70-jump>div:last-child{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.adab-70-jump button{min-width:0;min-height:34px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font-size:10px}
+.adab-70-jump button.answered{border-color:var(--green);background:var(--pale);color:var(--green);font-weight:800}
+.adab-70-jump button.active{border-color:var(--green);background:var(--green);color:#fff}
+.adab-70-submit{min-height:48px}
+.adab-70-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.adab-70-confirm-actions button{min-height:48px}
+.adab-70-submitted{display:grid;gap:16px;justify-items:center;text-align:center}
+.adab-70-submitted .back-button{justify-self:center}
+@media(max-width:650px){
+ .adab-package-grid{grid-template-columns:1fr}
+ .adab-package-card{min-height:210px}
+ .adab-70-question-card{padding:17px}
+ .adab-70-question-card h2{font-size:22px}
+ .adab-70-jump>div:last-child{grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+@media(max-width:390px){
+ .adab-70-controls{grid-template-columns:1fr 1fr}
+ .adab-70-controls>span{grid-column:1/-1;grid-row:1}
+ .adab-70-confirm-actions{grid-template-columns:1fr}
+}
