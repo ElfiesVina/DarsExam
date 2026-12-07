@@ -27,7 +27,7 @@ export default function FiqhCoursePage() {
       </header>
       <div className="page-content">
         <section className="content-panel course-detail-panel">
-          <Link className="back-button" href="/">← Kembali ke materi kuliah</Link>
+          <Link className="back-button" href="/?tab=exam">← Kembali ke daftar ujian</Link>
           <div className="course-detail-hero fiqh-course-hero">
             <p className="eyebrow">DETAIL MATA KULIAH</p>
             <h1 dir="rtl">الفقه</h1>
