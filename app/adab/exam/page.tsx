@@ -97,7 +97,7 @@ export default function AdabExamPage() {
     <main className="app-shell">
       <header className="topbar"><Link className="brand-lockup brand-button" href="/"><span className="brand-symbol">ل</span><span>Latihan<span>Soal</span></span></Link><div className="profile-chip">{participant?.name || "Peserta"}</div></header>
       <div className="page-content"><section className="exam-panel adab-exam-panel">
-        <Link className="back-button" href="/adab">← Kembali ke detail Adab</Link>
+        <Link className="back-button" href="/adab/model-tertulis">← Kembali ke detail paket lama</Link>
         <div className="exam-heading adab-exam-heading"><div><p className="eyebrow">RUANG UJIAN · الأدب</p><h1>اختبار الأدب — المستوى الرابع</h1><p className="muted">Kerjakan empat model soal sesuai urutan. Jawaban tersimpan otomatis di browser ini.</p></div></div>
         <div className="adab-section-tabs">{headings.map((h, i) => <button key={h} type="button" className={section === i ? "active" : ""} onClick={() => setSection(i)}><small>0{i + 1}</small><span dir="rtl">{h}</span></button>)}</div>
         <div className="exam-progress"><div className="progress-copy"><span>Kolom terisi <b>{completed}</b> dari {total}</span><span>{Math.round(completed / total * 100)}%</span></div><div className="progress-track"><span style={{ width: `${completed / total * 100}%` }} /></div></div>
